@@ -9,7 +9,6 @@
 
 typedef struct Player{
     Rectangle hitbox;
-    Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
     int vida;
     int mov_hor, subida, descida; //flags para ver qual tipo de movimento o jogador pode realizar, 1 é verdadeiro, 0 é falso
     int is_on_ground; //se o jogador está no chão, 1 é verdadeiro, 0 é falso

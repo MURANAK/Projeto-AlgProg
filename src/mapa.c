@@ -77,21 +77,8 @@ Nessa geração as plataformas são geradas como retângulos únicos de tamanhos
 isso me ajudar na hora das colisões
 */
 
-void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Vector2 *celula){
+void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[]){
     int i, j, n_plat=0, n_escada=0, n_inimigos=0;
-
-    //dividindo a tela em uma grid de células, garante que as células são sempre quadradas e cabem na tela
-    if (tela.x / col < tela.y / lin) { //testa qual dimensão da tela é menor e usa ela como base pro tamanho de cada célula
-        celula->x = tela.x / col;
-        celula->y = tela.x / col;
-    } else {
-        celula->x = tela.y / lin;
-        celula->y = tela.y / lin;
-    }
-
-    float offset_x = (tela.x - celula->x * col) / 2.0;
-    float offset_y = (tela.y - celula->y * lin) / 2.0;
-
 
     for(i=0; i<lin; i++){
         for(j=0; j<col; j++){
@@ -99,12 +86,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
             {
             case 'Z': //caractere 'Z' na tabela eh plataforma, aqui em preto
                 //Definindo posição
-                plats[n_plat].hitbox.x = offset_x + j*celula->x;
-                plats[n_plat].hitbox.y = offset_y + i*celula->y;
+                plats[n_plat].hitbox.x = j*TAM_CELULA;
+                plats[n_plat].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                plats[n_plat].hitbox.width = celula->x;
-                plats[n_plat].hitbox.height = celula->y;
+                plats[n_plat].hitbox.width = TAM_CELULA;
+                plats[n_plat].hitbox.height = TAM_CELULA;
 
                 //definindo direção e cor
                 plats[n_plat].cor = BLACK;
@@ -115,12 +102,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
                 
             case 'S': //caractere 'S' na tabela eh subida de escada, aqui em azul escuro
                 //Definindo posição
-                escadas[n_escada].hitbox.x = offset_x + j*celula->x;
-                escadas[n_escada].hitbox.y = offset_y + i*celula->y;
+                escadas[n_escada].hitbox.x = j*TAM_CELULA;
+                escadas[n_escada].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                escadas[n_escada].hitbox.width = celula->x;
-                escadas[n_escada].hitbox.height = celula->y;
+                escadas[n_escada].hitbox.width = TAM_CELULA;
+                escadas[n_escada].hitbox.height = TAM_CELULA;
 
                 //definindo direção e cor
                 escadas[n_escada].direcao = 1;
@@ -131,12 +118,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
 
             case 'D': //caractere 'D' na tabela eh descida de escada, aqui em azul claro
                 //Definindo posição
-                escadas[n_escada].hitbox.x = offset_x + j*celula->x;
-                escadas[n_escada].hitbox.y = offset_y + i*celula->y;
+                escadas[n_escada].hitbox.x = j*TAM_CELULA;
+                escadas[n_escada].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                escadas[n_escada].hitbox.width = celula->x;
-                escadas[n_escada].hitbox.height = celula->y;
+                escadas[n_escada].hitbox.width = TAM_CELULA;
+                escadas[n_escada].hitbox.height = TAM_CELULA;
 
                 //definindo direção e cor
                 escadas[n_escada].direcao = 2;
@@ -147,12 +134,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
 
             case 'H': //caractere 'H' na tabela eh escada para efeito visual, aqui em roxo
                 //Definindo posição
-                escadas[n_escada].hitbox.x = offset_x + j*celula->x;
-                escadas[n_escada].hitbox.y = offset_y + i*celula->y;
+                escadas[n_escada].hitbox.x = j*TAM_CELULA;
+                escadas[n_escada].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                escadas[n_escada].hitbox.width = celula->x;
-                escadas[n_escada].hitbox.height = celula->y;
+                escadas[n_escada].hitbox.width = TAM_CELULA;
+                escadas[n_escada].hitbox.height = TAM_CELULA;
 
                 //definindo direção e cor
                 escadas[n_escada].direcao = 0;
@@ -163,12 +150,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
 
             case 'P': //caractere 'P' na tabela eh a posicao inicial do jogador, aqui em verde
                 //Definindo posição
-                portas[0].hitbox.x = offset_x + j*celula->x;
-                portas[0].hitbox.y = offset_y + i*celula->y;
+                portas[0].hitbox.x = j*TAM_CELULA;
+                portas[0].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                portas[0].hitbox.width = celula->x;
-                portas[0].hitbox.height = celula->y;
+                portas[0].hitbox.width = TAM_CELULA;
+                portas[0].hitbox.height = TAM_CELULA;
 
                 //definindo se eh inicio ou final e sua cor
                 portas[0].inicio = 1;
@@ -177,12 +164,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
 
             case 'F': //caractere 'F' na tabela eh o final da fase, aqui em dourado
                 //Definindo posição
-                portas[1].hitbox.x = offset_x + j*celula->x;
-                portas[1].hitbox.y = offset_y + i*celula->y;
+                portas[1].hitbox.x = j*TAM_CELULA;
+                portas[1].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                portas[1].hitbox.width = celula->x;
-                portas[1].hitbox.height = celula->y;
+                portas[1].hitbox.width = TAM_CELULA;
+                portas[1].hitbox.height = TAM_CELULA;
 
                 //definindo se eh inicio ou final e sua cor
                 portas[1].inicio = 0;
@@ -191,12 +178,12 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
 
             case 'E': //caractere ´E´ na tabela eh inimigo, aqui em vermelho
                 //Definindo posição
-                inimigos[n_inimigos].hitbox.x = offset_x + j*celula->x;
-                inimigos[n_inimigos].hitbox.y = offset_y + i*celula->y;
+                inimigos[n_inimigos].hitbox.x = j*TAM_CELULA;
+                inimigos[n_inimigos].hitbox.y = i*TAM_CELULA;
 
                 //Definindo tamanho, lembrando que x é a largura e y é a altura
-                inimigos[n_inimigos].hitbox.width = celula->x;
-                inimigos[n_inimigos].hitbox.height = celula->y;
+                inimigos[n_inimigos].hitbox.width = TAM_CELULA;
+                inimigos[n_inimigos].hitbox.height = TAM_CELULA;
 
                 //definindo a cor
                 inimigos[n_inimigos].cor = RED;
@@ -207,7 +194,21 @@ void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plat
     }
 }
 
+//!Função para desenhar o plano de fundo
+/*
+Essa função desenha o plano de fundo e, em seguida, desenha a borda em torno do mapa
+*/
 
+void desenhar_fundo(int lin, int col, Sprite sprites) {
+    ClearBackground(BLACK);
+
+    //preenche o fundo da área jogável com a textura do fundo
+    for (int i = 0; i < lin; i++) {
+        for (int j = 0; j < col; j++) {
+            DrawTextureV(sprites.fundo, (Vector2){j * TAM_CELULA, i * TAM_CELULA}, WHITE);
+        }
+    }
+}
 
 //!Função para desenhar o mapa
 /*
@@ -220,27 +221,58 @@ na inicialização, é possível determinar até onde foi preenchido baseado nes
 ?Eu vou deixar pra você decidir como vai realmente desenhar os sprites na tela
 */
 
-void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[]){
+void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Sprite sprites){
     int i;
 
     //desenhando as plataformas
     for(i=0; plats[i].hitbox.width !=0 && plats[i].hitbox.height != 0; i++){
 
-        DrawRectangleRec(plats[i].hitbox, plats[i].cor);
+        DrawTextureV(sprites.plataforma, (Vector2){plats[i].hitbox.x, plats[i].hitbox.y}, WHITE);
     }
 
     //desenhando as escadas
     for(i=0; escadas[i].hitbox.width !=0 && escadas[i].hitbox.height != 0; i++){
-        DrawRectangleRec(escadas[i].hitbox, escadas[i].cor);
+        DrawTextureV(sprites.escada, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
     }
 
     //desenhando os inimigos
     for(i=0; inimigos[i].hitbox.width !=0 && inimigos[i].hitbox.height != 0; i++){
-        DrawRectangleRec(inimigos[i].hitbox, inimigos[i].cor);
+        DrawTextureV(sprites.inimigo, (Vector2){inimigos[i].hitbox.x, inimigos[i].hitbox.y}, WHITE);
     }
 
     //desenhando as portas
     for(i=0; i<2; i++){
-        DrawRectangleRec(portas[i].hitbox, portas[i].cor);
+        DrawTextureV(sprites.porta, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
+    }
+}
+
+
+//!Função para desenhar a borda
+/*
+Função separada pra ser chamada por últimao, como última camada
+*/
+void desenhar_borda(int lin, int col, Sprite sprites) {
+    //Variáveis pro DrawTexturePro
+    Rectangle borda = {0, 0, TAM_CELULA, TAM_CELULA};
+    Rectangle quina = {TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+    Vector2 origem = {TAM_CELULA / 2.0, TAM_CELULA / 2.0};
+    Rectangle dest;
+    
+    //Desenha todas as quinas, tem meia célula de deslocamento por conta do centro de rotação
+    dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, 0 * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+    DrawTexturePro(sprites.borda, quina, dest, origem, 0, WHITE); //quina superior esquerda
+    dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, 0 * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+    DrawTexturePro(sprites.borda, quina, dest, origem, 90, WHITE); //quina superior direita
+    dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, (lin - 1) * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+    DrawTexturePro(sprites.borda, quina, dest, origem, 180, WHITE); //quina inferior direita
+    dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, (lin - 1) * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+    DrawTexturePro(sprites.borda, quina, dest, origem, 270, WHITE); //quina inferior esquerda
+
+    for (int i = 1; i < lin - 1; i++) {
+        dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, i * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+        DrawTexturePro(sprites.borda, borda, dest, origem, 0, WHITE);
+
+        dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, i * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
+        DrawTexturePro(sprites.borda, borda, dest, origem, 180, WHITE);
     }
 }

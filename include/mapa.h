@@ -15,8 +15,12 @@ void medir_mapa(const char *texto, int *lin, int *col);
 void preencher_mapa(const char *texto, int lin, int col, char mapa[][col]);
 
 //Essa função "atribui tipos" para cada célula da grade da tela
-void gerar_mapa(Vector2 tela, int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Vector2 *celula);
-//Essa fução desenha tudo
-void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[]);
+void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[]);
+//Essa função desenha o plano de fundo
+void desenhar_fundo(int lin, int col, Sprite sprites);
+//Essa fução desenha todos os elementos do mapa
+void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Sprite sprites);
+//Essa função desenha a borda em volta do jogo
+void desenhar_borda(int lin, int col, Sprite sprites);
 
 #endif

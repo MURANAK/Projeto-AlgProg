@@ -8,24 +8,44 @@
 #include <string.h>
 #include <stdlib.h>
 #include <time.h>
+#include <math.h>
 
 //Constantes
 // da tela
 #define LARGURA 300
 #define ALTURA 900
 //do jogador
-#define VEL 200.0f
-#define G 500.0f
-#define JUMP_POWER -250.0f //!tem que achar um jeito melhor de definir isso, ou consertar para que o jogador comece a cair imediatamente após atigir algo em cima
+#define VEL 90.0f
+#define G 225.0f
+#define JUMP_POWER -110.0f //!tem que achar um jeito melhor de definir isso, ou consertar para que o jogador comece a cair imediatamente após atigir algo em cima
 
 //TODO: placar, menu de pause, menu inicial, menu final com os scores, temporizador
-
 
 int main(){
     //inicializações gráficas
     InitWindow(LARGURA, ALTURA, "JOGO");
     SetTargetFPS(60);
     ToggleFullscreen(); //tela cheia pq sim
+
+    //importa todas as texturas
+    Texture2D player_char = LoadTexture("resources/player.png");
+    Texture2D inimigo = LoadTexture("resources/goblin.png");
+    Texture2D plat_tile = LoadTexture("resources/floor_tile.png");
+    Texture2D escada_tile = LoadTexture("resources/stair_tile.png");
+    Texture2D porta_tile = LoadTexture("resources/door_tile.png");
+    Texture2D fundo = LoadTexture("resources/background.png");
+    Texture2D borda = LoadTexture("resources/border.png");
+
+    //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
+    SetTextureFilter(player_char, TEXTURE_FILTER_POINT);
+    SetTextureFilter(inimigo, TEXTURE_FILTER_POINT);
+    SetTextureFilter(plat_tile, TEXTURE_FILTER_POINT);
+    SetTextureFilter(escada_tile, TEXTURE_FILTER_POINT);
+    SetTextureFilter(porta_tile, TEXTURE_FILTER_POINT);
+    SetTextureFilter(fundo, TEXTURE_FILTER_POINT);
+    SetTextureFilter(borda, TEXTURE_FILTER_POINT);
+
+    Sprite sprites = {player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda};
 
     //importante para as funções de gerar e desenhar mapa, guarda a largura e altura da tela
     //?deixei assim em vez de usar os defines, pra no futuro ser possivel sair e entrar da tela cheia
@@ -43,6 +63,15 @@ int main(){
     //dimensões do mapa
     int lin, col;
     medir_mapa(texto, &lin, &col);
+    Vector2 tam_mapa = {col * TAM_CELULA, lin * TAM_CELULA};
+
+    //define câmera, que é usada pra definir o tamanho dos pixels depois
+    Camera2D camera = {
+        .offset = {roundf(ScreenSize.x / 2), roundf(ScreenSize.y / 2)},
+        .target = {col * TAM_CELULA / 2.0, lin * TAM_CELULA / 2.0},
+        .rotation = 0,
+        .zoom = fmaxf(1.0, fminf(ScreenSize.x / (col * TAM_CELULA), ScreenSize.y / (lin * TAM_CELULA)))
+    };
 
     //aloca o espaço na memória dinâmicamente com o calloc, que preenche a matriz com \0
     char (*Mapa)[col] = calloc(lin, sizeof *Mapa);
@@ -59,13 +88,12 @@ int main(){
     preencher_mapa(texto, lin, col, Mapa);
     UnloadFileText(texto);   //terminou de usar o texto, pode liberar a memória de novo
 
-    Vector2 celula; //as celulas ficticias da tela dividida em grade
-    gerar_mapa(ScreenSize, lin, col, Mapa, plataformas, portas, escadas, inimigos, &celula);
+    gerar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos);
 
     //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
     //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
-    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, celula.x * 0.8, celula.y * 0.8}, BROWN, 1, 1, 0, 0, 1, 0, 0.0};
-
+    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 0, 0.0};
+    
     //loop do jogo
     while(!WindowShouldClose()){
         int fase_atual = 1; //só para testar o gamer_over()
@@ -79,7 +107,7 @@ int main(){
         */
 
         float dt = GetFrameTime();
-        player_move(ScreenSize, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
+        player_move(tam_mapa, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
 
         //movimento do(s) inimigo(s)
         enemy_move(inimigos, plataformas, dt);
@@ -91,21 +119,30 @@ int main(){
         phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando);
 
         //Atualização da frame
+        Vector2 pos = {
+            roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0),
+            roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA)
+        }; //calcula a posição pro sprite do player sempre centralizado e "no pé" da hitbox
         timer_func(&timer);
         BeginDrawing();
+        BeginMode2D(camera);
+        desenhar_fundo(lin, col, sprites);
+        desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, sprites);
+        DrawTextureV(sprites.player, pos, WHITE);
+        desenhar_borda(lin, col, sprites);
+        EndMode2D();
+        
         //para desenhar timer
         int tamanhoFonte = 40, margem = 20;
         const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
         int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
         int x = ScreenSize.x - larguraTexto - margem;
         DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
-        desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos);
-        DrawRectangleRec(player.hitbox, player.cor);
-        ClearBackground(GRAY);
         EndDrawing();
     }
 
     free(Mapa); free(plataformas); free(escadas); free(inimigos);
+    UnloadTexture(player_char); UnloadTexture(plat_tile); UnloadTexture(escada_tile); UnloadTexture(porta_tile); UnloadTexture(inimigo); UnloadTexture(fundo); UnloadTexture(borda);
 
     //Fim do programa
     CloseWindow();

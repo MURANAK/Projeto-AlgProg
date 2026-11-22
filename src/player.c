@@ -5,8 +5,8 @@
 #include "obstaculos.h"
 
 //Para condensar tudo de movimento de jogador em uma única função
-void ficar_na_tela(Player *player, Vector2 tela);
-void player_move(Vector2 tela, Player *player, float vel, float dt, float jump_pow, float grav, Plataforma *plataformas, Escada *escadas){
+void ficar_na_tela(Player *player, Vector2 tam_mapa);
+void player_move(Vector2 tam_mapa, Player *player, float vel, float dt, float jump_pow, float grav, Plataforma *plataformas, Escada *escadas){
     player_climb(player, vel, dt, escadas);
     if(player->mov_hor)
         player_move_hor(player, vel, dt);
@@ -20,7 +20,7 @@ void player_move(Vector2 tela, Player *player, float vel, float dt, float jump_p
     }
     player_jump(player, jump_pow, grav, dt, plataformas);
 
-    ficar_na_tela(player, tela);
+    ficar_na_tela(player, tam_mapa);
 }
 
 void player_move_hor(Player *player, float vel, float dt){

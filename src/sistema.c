@@ -7,12 +7,12 @@
 #include "ambiente.h"
 #include <time.h>
 
-void ficar_na_tela(Player *player, Vector2 tela){
+void ficar_na_tela(Player *player, Vector2 tam_mapa){
     //Para teletransportar o jogador para o lado oposto ao sair totalmente da tela
-	if((player->hitbox.x+player->hitbox.width)>tela.x)
-		player->hitbox.x = tela.x - player->hitbox.width;
-	if((player->hitbox.y+player->hitbox.height)>tela.y)
-		player->hitbox.y = tela.y - player->hitbox.height;
+	if((player->hitbox.x+player->hitbox.width)>tam_mapa.x)
+		player->hitbox.x = tam_mapa.x - player->hitbox.width;
+	if((player->hitbox.y+player->hitbox.height)>tam_mapa.y)
+		player->hitbox.y = tam_mapa.y - player->hitbox.height;
 	if(player->hitbox.x<0)
 		player->hitbox.x = 0;
 	if(player->hitbox.y<0)
@@ -34,7 +34,7 @@ void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placa
 		game_over = 1;
 	//o que acontece quando é game over
 	if(game_over){
-		player->cor = DARKPURPLE;
+		//player->cor = DARKPURPLE;
 		timer->rodando = 0;
 		placar->fases[fase_atual-1] = timer->tempo_acumulado;
 		*fase_rodando = 0;
