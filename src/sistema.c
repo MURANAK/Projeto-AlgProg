@@ -22,7 +22,8 @@ void ficar_na_tela(Player *player, Vector2 tam_mapa){
 
 void phase_begin(Cronometro *timer, int *fase_rodando){
 	timer->rodando = 1;
-	timer->tempo_inicial = 0.0;
+	timer->tempo_acumulado = 0.0; 
+	timer->tempo_inicial = GetTime();
 	*fase_rodando = 1;
 }
 
@@ -30,7 +31,7 @@ void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placa
 	int game_over = 0;
 
 	//verifica se o jogador ainda está vivo
-	if(player->vida == 0)
+	if(player->vida <= 0)
 		game_over = 1;
 	//o que acontece quando é game over
 	if(game_over){
@@ -44,9 +45,10 @@ void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placa
 
 void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando){
 	if(ha_sobreposicao(player->hitbox, portas[1].hitbox)){
+		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
 		placar->fases[*fase_atual-1] = timer->tempo_acumulado;
-		*fase_atual++;
+		(*fase_atual)++;
 		*fase_rodando = 0;
 	}
 }

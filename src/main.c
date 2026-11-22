@@ -50,98 +50,111 @@ int main(){
     //importante para as funções de gerar e desenhar mapa, guarda a largura e altura da tela
     //?deixei assim em vez de usar os defines, pra no futuro ser possivel sair e entrar da tela cheia
     Vector2 ScreenSize = {GetScreenWidth(), GetScreenHeight()};
-
-    //importa o texto do arquivo mapa1.txt
-    char *texto = LoadFileText("resources/mapa1.txt");
-    //testando se o arquivo é válido
-    if (texto == NULL) {
-        TraceLog(LOG_ERROR, "Nao foi possivel ler o mapa!");
-        CloseWindow();
-        return 1;
-    }
-
-    //dimensões do mapa
-    int lin, col;
-    medir_mapa(texto, &lin, &col);
-    Vector2 tam_mapa = {col * TAM_CELULA, lin * TAM_CELULA};
-
-    //define câmera, que é usada pra definir o tamanho dos pixels depois
-    Camera2D camera = {
-        .offset = {roundf(ScreenSize.x / 2), roundf(ScreenSize.y / 2)},
-        .target = {col * TAM_CELULA / 2.0, lin * TAM_CELULA / 2.0},
-        .rotation = 0,
-        .zoom = fmaxf(1.0, fminf(ScreenSize.x / (col * TAM_CELULA), ScreenSize.y / (lin * TAM_CELULA)))
-    };
-
-    //aloca o espaço na memória dinâmicamente com o calloc, que preenche a matriz com \0
-    char (*Mapa)[col] = calloc(lin, sizeof *Mapa);
-
-    //structs do mapa, que são definidas a partir do tamanho do mapa usando o calloc
-    Plataforma *plataformas = calloc(lin*col + 1, sizeof *plataformas);
-    Escada *escadas = calloc(lin*col + 1, sizeof *escadas);
-    Inimigo *inimigos = calloc(lin*col + 1, sizeof *inimigos);
-    Porta portas[2] = {0};
-    Placar placar;
-    Cronometro timer;
-    int fase_rodando = 0;
-
-    preencher_mapa(texto, lin, col, Mapa);
-    UnloadFileText(texto);   //terminou de usar o texto, pode liberar a memória de novo
-
-    gerar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos);
-
-    //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
-    //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
-    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 0, 0.0};
     
+    //variáveis do placar e da troca de fase
+    Placar placar = {0};
+    Cronometro timer = {0};
+    int fase_atual = 1; //só para testar o gamer_over()
+    int fase_rodando = 0;
+    int jogando = 1; //flag pra decidir quando fecha o jogo
+
     //loop do jogo
-    while(!WindowShouldClose()){
-        int fase_atual = 1; //só para testar o gamer_over()
+    while(jogando && !WindowShouldClose()){
         phase_begin(&timer, &fase_rodando);
-        //movimentos
-        /*
-        Com o delta time(dt) eu consigo definir a velocidade de acordo com quanto tempo demora para carregar
-        uma frame, em vez de quantas frames por segundo. Sem isso, a movimento do jogador é valocidae*FPS, então
-        um computador com FPS maior se move mais. Com o dt acaba igualando. É meio confuso, eu recomendo você pesquisar
-        sobre isso pra entender melhor
-        */
 
-        float dt = GetFrameTime();
-        player_move(tam_mapa, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
+       //Processamento do mapa/fase
 
-        //movimento do(s) inimigo(s)
-        enemy_move(inimigos, plataformas, dt);
+        //importa o texto do arquivo mapa1.txt
+        char *texto = LoadFileText(TextFormat("resources/mapa%d.txt", fase_atual));
+        //testando se o arquivo é válido
+        if (texto == NULL) {
+            TraceLog(LOG_ERROR, "Nao foi possivel ler o mapa!");
+            CloseWindow();
+            return 1;
+        }
 
-        //Fazendo checagens
-        colisao_plataformas(&player, plataformas);
-        perder_vida(&player, inimigos);
-        game_over(&player, inimigos, portas, &placar, fase_atual, &timer, &fase_rodando);
-        phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando);
+        //dimensões do mapa
+        int lin, col;
+        medir_mapa(texto, &lin, &col);
+        Vector2 tam_mapa = {col * TAM_CELULA, lin * TAM_CELULA};
 
-        //Atualização da frame
-        Vector2 pos = {
-            roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0),
-            roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA)
-        }; //calcula a posição pro sprite do player sempre centralizado e "no pé" da hitbox
-        timer_func(&timer);
-        BeginDrawing();
-        BeginMode2D(camera);
-        desenhar_fundo(lin, col, sprites);
-        desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, sprites);
-        DrawTextureV(sprites.player, pos, WHITE);
-        desenhar_borda(lin, col, sprites);
-        EndMode2D();
-        
-        //para desenhar timer
-        int tamanhoFonte = 40, margem = 20;
-        const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
-        int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
-        int x = ScreenSize.x - larguraTexto - margem;
-        DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
-        EndDrawing();
+        //define câmera, que é usada pra definir o tamanho dos pixels depois
+        Camera2D camera = {
+            .offset = {roundf(ScreenSize.x / 2), roundf(ScreenSize.y / 2)},
+            .target = {col * TAM_CELULA / 2.0, lin * TAM_CELULA / 2.0},
+            .rotation = 0,
+            .zoom = fmaxf(1.0, fminf(ScreenSize.x / (col * TAM_CELULA), ScreenSize.y / (lin * TAM_CELULA)))
+        };
+
+        //aloca o espaço na memória dinâmicamente com o calloc, que preenche a matriz com \0
+        char (*Mapa)[col] = calloc(lin, sizeof *Mapa);
+
+        //structs do mapa, que são definidas a partir do tamanho do mapa usando o calloc
+        Plataforma *plataformas = calloc(lin*col + 1, sizeof *plataformas);
+        Escada *escadas = calloc(lin*col + 1, sizeof *escadas);
+        Inimigo *inimigos = calloc(lin*col + 1, sizeof *inimigos);
+        Porta portas[2] = {0};
+
+        preencher_mapa(texto, lin, col, Mapa);
+        UnloadFileText(texto);   //terminou de usar o texto, pode liberar a memória de novo
+
+        gerar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos);
+
+        //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
+        //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
+        Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 0, 0.0};
+
+        while (fase_rodando && !WindowShouldClose()) {
+            //movimentos
+            /*
+            Com o delta time(dt) eu consigo definir a velocidade de acordo com quanto tempo demora para carregar
+            uma frame, em vez de quantas frames por segundo. Sem isso, a movimento do jogador é valocidae*FPS, então
+            um computador com FPS maior se move mais. Com o dt acaba igualando. É meio confuso, eu recomendo você pesquisar
+            sobre isso pra entender melhor
+            */
+
+            float dt = GetFrameTime();
+            player_move(tam_mapa, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
+
+            //movimento do(s) inimigo(s)
+            enemy_move(inimigos, plataformas, dt);
+
+            //Fazendo checagens
+            colisao_plataformas(&player, plataformas);
+            perder_vida(&player, inimigos);
+            game_over(&player, inimigos, portas, &placar, fase_atual, &timer, &fase_rodando);
+            phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando);
+
+            //Atualização da frame
+            Vector2 pos = {
+                roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0),
+                roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA)
+            }; //calcula a posição pro sprite do player sempre centralizado e "no pé" da hitbox
+            timer_func(&timer);
+            BeginDrawing();
+            BeginMode2D(camera);
+            desenhar_fundo(lin, col, sprites);
+            desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, sprites);
+            DrawTextureV(sprites.player, pos, WHITE);
+            desenhar_borda(lin, col, sprites);
+            EndMode2D();
+            
+            //para desenhar timer
+            int tamanhoFonte = 40, margem = 20;
+            const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
+            int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
+            int x = ScreenSize.x - larguraTexto - margem;
+            DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
+            EndDrawing();
+        }
+
+        free(Mapa); free(plataformas); free(escadas); free(inimigos);
+
+        if (WindowShouldClose() || !FileExists(TextFormat("resources/mapa%d.txt", fase_atual))) {
+            jogando = 0;
+        }
     }
-
-    free(Mapa); free(plataformas); free(escadas); free(inimigos);
+    
     UnloadTexture(player_char); UnloadTexture(plat_tile); UnloadTexture(escada_tile); UnloadTexture(porta_tile); UnloadTexture(inimigo); UnloadTexture(fundo); UnloadTexture(borda);
 
     //Fim do programa

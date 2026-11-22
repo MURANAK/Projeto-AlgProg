@@ -196,7 +196,7 @@ void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta por
 
 //!Função para desenhar o plano de fundo
 /*
-Essa função desenha o plano de fundo e, em seguida, desenha a borda em torno do mapa
+Essa função desenha o plano de fundo em toda a área jogável
 */
 
 void desenhar_fundo(int lin, int col, Sprite sprites) {
@@ -249,7 +249,7 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
 
 //!Função para desenhar a borda
 /*
-Função separada pra ser chamada por últimao, como última camada
+Função separada pra ser chamada por último, fica por cima de todos os outros elementos do jogo
 */
 void desenhar_borda(int lin, int col, Sprite sprites) {
     //Variáveis pro DrawTexturePro
