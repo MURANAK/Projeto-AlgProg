@@ -22,6 +22,7 @@
 //TODO: placar, menu de pause, menu inicial, menu final com os scores, temporizador
 
 int main(){
+    srand(time(NULL));
     //inicializações gráficas
     InitWindow(LARGURA, ALTURA, "JOGO");
     SetTargetFPS(60);
@@ -115,7 +116,7 @@ int main(){
 
         //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
         //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
-        Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 0, 0.0};
+        Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0};
 
         //!processamento dos frames e movimentação
         while (fase_rodando && !WindowShouldClose()) {
@@ -129,6 +130,7 @@ int main(){
 
             float dt = GetFrameTime();
             player_move(tam_mapa, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
+            atualizar_animacao(&player, dt);
 
             //movimento do(s) inimigo(s)
             enemy_move(inimigos, plataformas, dt);
@@ -149,7 +151,9 @@ int main(){
             BeginMode2D(camera);
             desenhar_fundo(lin, col, sprites);
             desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, sprites);
-            DrawTextureV(sprites.player, pos, WHITE);
+            Rectangle source = {player.frame * TAM_CELULA, player.is_on_stair * TAM_CELULA, player.direcao * TAM_CELULA, TAM_CELULA};
+            Rectangle dest = {pos.x, pos.y, TAM_CELULA, TAM_CELULA};
+            DrawTexturePro(sprites.player, source, dest, (Vector2){0, 0}, 0, WHITE);
             desenhar_borda(lin, col, sprites);
             EndMode2D();
             

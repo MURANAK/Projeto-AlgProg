@@ -9,6 +9,7 @@
 //TODO: porta de fim funcionar
 
 #define TAM_CELULA 16
+#define DUR 0.10 //duração de cada frame da animação
 
 typedef struct Sprite{
     Texture2D player;

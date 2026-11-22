@@ -24,10 +24,14 @@ void player_move(Vector2 tam_mapa, Player *player, float vel, float dt, float ju
 }
 
 void player_move_hor(Player *player, float vel, float dt){
-    if (IsKeyDown(KEY_LEFT))
+    if (IsKeyDown(KEY_LEFT)) {
         player->hitbox.x -= vel*dt;
-    if (IsKeyDown(KEY_RIGHT))
+        player->direcao = -1;
+    }
+    if (IsKeyDown(KEY_RIGHT)) {
         player->hitbox.x += vel*dt;
+        player->direcao = 1;
+    }
 }
 
 void player_jump(Player *player, float jump_pow, float grav, float dt, Plataforma *plataformas){
@@ -105,5 +109,27 @@ void perder_vida(Player *player, Inimigo *inimigos){
     for(int i=0; inimigos[i].hitbox.height != 0 && inimigos[i].hitbox.width != 0; i++){
         if(ha_sobreposicao(player->hitbox, inimigos[i].hitbox))
             player->vida -= 1;
+    }
+}
+
+void atualizar_animacao(Player *player, float dt){
+    int andando;
+
+    //testa se está na subindo ou parado na escada, só anima se estiver subindo
+    if (player->is_on_stair) {
+        andando = IsKeyDown(KEY_UP) || IsKeyDown(KEY_DOWN);
+    } else {
+        andando = IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_RIGHT);
+    }
+
+    if (andando) {
+        player->tempo_anim += dt; //duraçaão de cada frame
+        if (player->tempo_anim >= DUR) {
+            player->tempo_anim -= DUR;
+            player->frame = (player->frame + 1) % 2; //alterna entre 0 e 1, pros 2 frames que tem
+        }
+    } else if (!player->is_on_stair){
+        player->frame = 0; //parado no chão, frame 1 da animação de caminhada
+        player->tempo_anim = 0;
     }
 }

@@ -3,6 +3,7 @@
 #include "ambiente.h"
 #include "obstaculos.h"
 #include "raylib.h"
+#include <stdlib.h>
 
 
 //!Função de medir o tamanho do mapa
@@ -188,6 +189,9 @@ void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta por
                 //definindo a cor
                 inimigos[n_inimigos].cor = RED;
 
+                //definindo a direção
+                inimigos[n_inimigos].direcao = (rand() % 2) ? 1 : -1;
+
                 n_inimigos++;
             }
         }
@@ -237,7 +241,10 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
 
     //desenhando os inimigos
     for(i=0; inimigos[i].hitbox.width !=0 && inimigos[i].hitbox.height != 0; i++){
-        DrawTextureV(sprites.inimigo, (Vector2){inimigos[i].hitbox.x, inimigos[i].hitbox.y}, WHITE);
+        int frame = (int)(GetTime() / DUR) % 2; //troca o frame a cada DUR segundos
+        Rectangle source = {frame * TAM_CELULA, 0, inimigos[i].direcao * TAM_CELULA, TAM_CELULA};
+        Rectangle dest = {inimigos[i].hitbox.x, inimigos[i].hitbox.y, TAM_CELULA, TAM_CELULA};
+        DrawTexturePro(sprites.inimigo, source, dest, (Vector2){0, 0}, 0, WHITE);
     }
 
     //desenhando as portas

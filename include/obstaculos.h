@@ -10,7 +10,7 @@
 typedef struct Inimigo{
     Rectangle hitbox;
     Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
-    int direcao; //para qual direção o inimigo deve andar (0 para direita !=0 para esquerda)
+    int direcao; //para qual direção o inimigo deve andar (1 para direita e -1 para esquerda)
     int virar; //virar é uma flag pra mudar de direção
 }Inimigo;
 

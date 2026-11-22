@@ -11,9 +11,12 @@ typedef struct Player{
     Rectangle hitbox;
     int vida;
     int mov_hor, subida, descida; //flags para ver qual tipo de movimento o jogador pode realizar, 1 é verdadeiro, 0 é falso
+    int direcao; //flag pra controlar a direção que o player tá olhando, 1 é direita e -1 é esquerda
     int is_on_ground; //se o jogador está no chão, 1 é verdadeiro, 0 é falso
     int is_on_stair; //se o jogador está em uma escada, 1 é verdadeiro, 0 é falso
     float acel_vertical; //quando esta no chão a aceleração é 0, quando está caindo a aceleração vai aumentando
+    int frame; //o frame da animação que o player se encontra no momento
+    float tempo_anim; //mete o tempo transcorrido, usado pra calcular quando que tem que trocar o frame da animação
 }Player;
 
 typedef struct Plataforma Plataforma;
@@ -24,5 +27,6 @@ void player_move_hor(Player *player, float vel, float dt);
 void player_jump(Player *player, float jump_pow, float grav, float dt, Plataforma *plataformas);
 void player_climb(Player *player, float vel, float dt, Escada *escadas);
 void perder_vida(Player *player, Inimigo *inimigos);
+void atualizar_animacao(Player *player, float dt);
 
 #endif
