@@ -59,10 +59,23 @@ int main(){
     int jogando = 1; //flag pra decidir quando fecha o jogo
 
     //loop do jogo
+    //!O que mudou:
+    /*
+    Toda aparte de ler o arquivo de texto do mapa agora tá dentro desse loop while, que engloba o
+    antigo loop while. O loop while de dentro tá igual como tava antes e esse de fora é só uma
+    cópia de toda essa parte do mapa pra dentro de um while
+    */
+    //?Porque isso?
+    /*
+    Antes a gente só fazia a leitura e gerava uma mapa uma vez, agora ele atualiza toda vez que o loop
+    interno da movimentação e atualização de frames termina. Aí ele consegue atualizar o level
+    cada vez que o player chega na porta e também consegue resetar o level quando morre pros inimigos
+    */
+
     while(jogando && !WindowShouldClose()){
         phase_begin(&timer, &fase_rodando);
 
-       //Processamento do mapa/fase
+        //!Processamento do mapa/fase
 
         //importa o texto do arquivo mapa1.txt
         char *texto = LoadFileText(TextFormat("resources/mapa%d.txt", fase_atual));
@@ -104,6 +117,7 @@ int main(){
         //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
         Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 0, 0.0};
 
+        //!processamento dos frames e movimentação
         while (fase_rodando && !WindowShouldClose()) {
             //movimentos
             /*
