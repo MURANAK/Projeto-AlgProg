@@ -12,6 +12,7 @@
 #define DUR 0.10 //duração de cada frame da animação
 
 typedef struct Sprite{
+    int tema;
     Texture2D player;
     Texture2D inimigo;
     Texture2D plataforma;

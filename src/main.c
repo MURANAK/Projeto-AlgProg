@@ -46,7 +46,7 @@ int main(){
     SetTextureFilter(fundo, TEXTURE_FILTER_POINT);
     SetTextureFilter(borda, TEXTURE_FILTER_POINT);
 
-    Sprite sprites = {player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda};
+    Sprite sprites = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda};
 
     //importante para as funções de gerar e desenhar mapa, guarda a largura e altura da tela
     //?deixei assim em vez de usar os defines, pra no futuro ser possivel sair e entrar da tela cheia
@@ -58,6 +58,7 @@ int main(){
     int fase_atual = 1; //só para testar o gamer_over()
     int fase_rodando = 0;
     int jogando = 1; //flag pra decidir quando fecha o jogo
+
 
     //loop do jogo
     //!O que mudou:
@@ -77,6 +78,9 @@ int main(){
         phase_begin(&timer, &fase_rodando);
 
         //!Processamento do mapa/fase
+
+        //define qual vai ser a textura dos tiles do mapa
+        sprites.tema = fase_atual - 1;
 
         //importa o texto do arquivo mapa1.txt
         char *texto = LoadFileText(TextFormat("resources/mapa%d.txt", fase_atual));

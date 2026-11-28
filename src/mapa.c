@@ -209,7 +209,8 @@ void desenhar_fundo(int lin, int col, Sprite sprites) {
     //preenche o fundo da área jogável com a textura do fundo
     for (int i = 0; i < lin; i++) {
         for (int j = 0; j < col; j++) {
-            DrawTextureV(sprites.fundo, (Vector2){j * TAM_CELULA, i * TAM_CELULA}, WHITE);
+            Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+            DrawTextureRec(sprites.fundo, source, (Vector2){j * TAM_CELULA, i * TAM_CELULA}, WHITE);
         }
     }
 }
@@ -227,16 +228,17 @@ na inicialização, é possível determinar até onde foi preenchido baseado nes
 
 void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Sprite sprites){
     int i;
-
+    
     //desenhando as plataformas
     for(i=0; plats[i].hitbox.width !=0 && plats[i].hitbox.height != 0; i++){
-
-        DrawTextureV(sprites.plataforma, (Vector2){plats[i].hitbox.x, plats[i].hitbox.y}, WHITE);
+        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(sprites.plataforma, source, (Vector2){plats[i].hitbox.x, plats[i].hitbox.y}, WHITE);
     }
 
     //desenhando as escadas
     for(i=0; escadas[i].hitbox.width !=0 && escadas[i].hitbox.height != 0; i++){
-        DrawTextureV(sprites.escada, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
+        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(sprites.escada, source, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
     }
 
     //desenhando os inimigos
@@ -249,7 +251,8 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
 
     //desenhando as portas
     for(i=0; i<2; i++){
-        DrawTextureV(sprites.porta, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
+        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(sprites.porta, source, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
     }
 }
 
