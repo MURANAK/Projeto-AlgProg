@@ -28,6 +28,11 @@ int main(){
     SetTargetFPS(60);
     ToggleFullscreen(); //tela cheia pq sim
 
+    //prepara o jogo pra tocar música e carrega o arquivo de áudio
+    InitAudioDevice();
+    Music main_theme = LoadMusicStream("resources/main_theme.wav");
+    SetMusicVolume(main_theme, 0.8);
+
     //importa todas as texturas
     Texture2D player_char = LoadTexture("resources/player.png");
     Texture2D inimigo = LoadTexture("resources/goblin.png");
@@ -74,6 +79,9 @@ int main(){
     cada vez que o player chega na porta e também consegue resetar o level quando morre pros inimigos
     */
 
+    //começa a tocar a música tema do jogo
+        PlayMusicStream(main_theme);
+        
     while(jogando && !WindowShouldClose()){
         phase_begin(&timer, &fase_rodando);
 
@@ -136,6 +144,9 @@ int main(){
             player_move(tam_mapa, &player, VEL, dt, JUMP_POWER, G, plataformas, escadas);
             atualizar_animacao(&player, dt);
 
+            //para atualizar o buffer do áudio
+            UpdateMusicStream(main_theme);
+
             //movimento do(s) inimigo(s)
             enemy_move(inimigos, plataformas, dt);
 
@@ -178,8 +189,10 @@ int main(){
     }
     
     UnloadTexture(player_char); UnloadTexture(plat_tile); UnloadTexture(escada_tile); UnloadTexture(porta_tile); UnloadTexture(inimigo); UnloadTexture(fundo); UnloadTexture(borda);
+    UnloadMusicStream(main_theme);
 
     //Fim do programa
+    CloseAudioDevice();
     CloseWindow();
     return 0;
 }
