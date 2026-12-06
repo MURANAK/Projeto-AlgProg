@@ -5,7 +5,10 @@
 #include "player.h"
 #include "obstaculos.h"
 #include "ambiente.h"
+#include "ranking.h"
 #include <time.h>
+
+#define N_FASES 2
 
 void ficar_na_tela(Player *player, Vector2 tam_mapa){
     //Para teletransportar o jogador para o lado oposto ao sair totalmente da tela
@@ -27,7 +30,7 @@ void phase_begin(Cronometro *timer, int *fase_rodando){
 	*fase_rodando = 1;
 }
 
-void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando){
+void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando, int *jogando){
 	int game_over = 0;
 
 	//verifica se o jogador ainda está vivo
@@ -35,21 +38,31 @@ void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_roda
 		game_over = 1;
 	//o que acontece quando é game over
 	if(game_over){
-		//player->cor = DARKPURPLE;
+		//!Incluir uma tela de game over ruim
+		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
 		placar->tempo += timer->tempo_acumulado;
 		*fase_rodando = 0;
+		*jogando = 0;
+		rank_player(*placar);
 	}
 
 }
 
-void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando){
+void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando, int *jogando){
 	if(ha_sobreposicao(player->hitbox, portas[1].hitbox)){
 		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
 		placar->tempo += timer->tempo_acumulado;
-		(*fase_atual)++;
+		placar->pontuacao += 1;
+		*fase_atual += 1;
 		*fase_rodando = 0;
+
+		if(*fase_atual>N_FASES){
+			//!Incluir uma tela de game over boa
+			*jogando = 0;
+			rank_player(*placar);
+		}
 	}
 }
 

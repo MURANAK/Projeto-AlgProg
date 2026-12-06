@@ -7,6 +7,7 @@
 #include "sistema.h"
 #include "assets.h"
 #include "menu.h"
+#include "ranking.h"
 #include <stdlib.h>
 #include <math.h>
 
@@ -163,8 +164,8 @@ int main(){
                             //Fazendo checagens
                             colisao_plataformas(&player, plataformas);
                             perder_vida(&player, inimigos);
-                            game_over(&player, &placar, &timer, &fase_rodando);
-                            phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando);
+                            game_over(&player, &placar, &timer, &fase_rodando, &jogando);
+                            phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando, &jogando);
 
                             //Atualização da frame
                             Vector2 pos = {
@@ -200,7 +201,7 @@ int main(){
                     break;
 
                 case MENU_RANKING:
-                    
+                    show_placar();
                     break;
 
                 case MENU_SAIR:
