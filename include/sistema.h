@@ -9,8 +9,8 @@
 #include <time.h>
 
 typedef struct Placar { 
-    char nome[20]; 
-    double fases[10]; //os tempos de cada fase
+    char nome[21];
+    double tempo; //o tempo total, que depois será tranformado em média
 } Placar;
 
 //ja está mais ou menos estruturado para ser possível pausar e retomar

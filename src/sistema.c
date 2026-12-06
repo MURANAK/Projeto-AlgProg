@@ -37,7 +37,7 @@ void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placa
 	if(game_over){
 		//player->cor = DARKPURPLE;
 		timer->rodando = 0;
-		placar->fases[fase_atual-1] = timer->tempo_acumulado;
+		placar->tempo += timer->tempo_acumulado;
 		*fase_rodando = 0;
 	}
 
@@ -47,7 +47,7 @@ void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, 
 	if(ha_sobreposicao(player->hitbox, portas[1].hitbox)){
 		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
-		placar->fases[*fase_atual-1] = timer->tempo_acumulado;
+		placar->tempo += timer->tempo_acumulado;
 		(*fase_atual)++;
 		*fase_rodando = 0;
 	}
