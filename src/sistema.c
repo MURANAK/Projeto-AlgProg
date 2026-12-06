@@ -12,7 +12,7 @@ void ficar_na_tela(Player *player, Vector2 tam_mapa){
 	if((player->hitbox.x+player->hitbox.width)>tam_mapa.x)
 		player->hitbox.x = tam_mapa.x - player->hitbox.width;
 	if((player->hitbox.y+player->hitbox.height)>tam_mapa.y)
-		player->hitbox.y = tam_mapa.y - player->hitbox.height;
+		player->vida = 0;
 	if(player->hitbox.x<0)
 		player->hitbox.x = 0;
 	if(player->hitbox.y<0)
