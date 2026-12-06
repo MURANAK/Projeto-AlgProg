@@ -5,15 +5,26 @@
 #include <math.h>
 
 #define TAM_MENU 160 //o menu vai ser 160x160, oq seria equivalente a 10 tiles de uma fase
-#define LARG_BOTAO (5 * TAM_CELULA)
-#define ALT_BOTAO TAM_CELULA
-#define ESPACO TAM_CELULA
-#define X_BOTOES 0
-#define Y_BOTOES (4 * TAM_CELULA) //3 tiles do título + 1 de espaçamento
 
-//função placeholder que só existe dentro desse arquivo, serve só pra determinar a posição dos botões
+//dimensões dos relementos relacionados com desenhar o título
+#define LARG_TITULO 134
+#define ALT_TITULO 58
+#define ESP_TITULO 13
+
+//dimensões dos elementos relacionados com dsenhar os botões
+#define LARG_BOTAO 96
+#define ALT_BOTAO 16
+#define ESP_BOTAO 7
+#define X_BOTOES ((TAM_MENU - LARG_BOTAO) / 2)
+#define Y_BOTOES (ESP_TITULO + ALT_TITULO - 3)
+
+
+
+
+//função auxiliar que só existe dentro desse arquivo, serve só pra gerar o retângulo com a posição dos botões
+//deixa mais modular, facilita pra adicionar mais botões se quiser depois (não vai ser o caso, mas enfim)
 static Rectangle retangulo_botao(int i){
-    return (Rectangle){ X_BOTOES, Y_BOTOES + i * (ALT_BOTAO + ESPACO), LARG_BOTAO, ALT_BOTAO };
+    return (Rectangle){ X_BOTOES, Y_BOTOES + i * (ALT_BOTAO + ESP_BOTAO), LARG_BOTAO, ALT_BOTAO };
 }
 
 OpcoesMenu menu_executar(MenuAssets *menu){
@@ -55,7 +66,7 @@ OpcoesMenu menu_executar(MenuAssets *menu){
         BeginMode2D(camera);
 
         DrawTexture(menu->background, 0, 0, WHITE); //desenha o plano de fundo
-        DrawTexture(menu->titulo, (TAM_MENU - menu->titulo.width) / 2, 0 , WHITE); //desenha o título centralizado
+        DrawTexture(menu->titulo, (TAM_MENU - LARG_TITULO) / 2, ESP_TITULO , WHITE); //desenha o título centralizado
 
         for (int i = 0; i < MENU_TOTAL; i++){
             Rectangle r = retangulo_botao(i);
