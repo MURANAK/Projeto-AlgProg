@@ -14,6 +14,6 @@ typedef struct Inimigo{
     int virar; //virar é uma flag pra mudar de direção
 }Inimigo;
 
-void enemy_move(Inimigo inimigos[], Plataforma plataformas[], float dt);
+void enemy_move(Inimigo inimigos[], Plataforma plataformas[], Escada escadas[], float dt);
 
 #endif

@@ -2,13 +2,13 @@
 #include "obstaculos.h"
 #include "ambiente.h"
 
-void enemy_move(Inimigo inimigos[], Plataforma plataformas[], float dt){
+void enemy_move(Inimigo inimigos[], Plataforma plataformas[], Escada escadas[], float dt){
     for(int i=0; inimigos[i].hitbox.height != 0 && inimigos[i].hitbox.width != 0; i++){
         for(int j=0; plataformas[j].hitbox.height != 0 && plataformas[j].hitbox.width != 0; j++){
             if(inimigos[i].direcao == 1){ //quando estiver indo para direita
-                Vector2 ponto_checagem; //um ponto pra ver se há plataforma a frente ou não
+                Vector2 ponto_checagem; //um ponto pra ver se há plataforma a frente
                 ponto_checagem.x = inimigos[i].hitbox.x + inimigos[i].hitbox.width+1;
-                ponto_checagem.y = inimigos[i].hitbox.y+inimigos[i].hitbox.height+1;
+                ponto_checagem.y = inimigos[i].hitbox.y+inimigos[i].hitbox.height+1; 
 
                 if(CheckCollisionPointRec(ponto_checagem, plataformas[j].hitbox)){ //se houver plataforma a frente
                     inimigos[i].virar = 0;
@@ -29,6 +29,30 @@ void enemy_move(Inimigo inimigos[], Plataforma plataformas[], float dt){
                 }
                 else{
                     inimigos[i].virar = 1;
+                }
+            }
+            
+        }
+        //fazendo a checagem para as escadas
+        for(int j=0; escadas[j].hitbox.height != 0 && escadas[j].hitbox.width != 0; j++){
+            if(inimigos[i].direcao == 1){ //quando estiver indo para direita
+                Vector2 ponto_checagem; //um ponto pra ver se há plataforma a frente
+                ponto_checagem.x = inimigos[i].hitbox.x + inimigos[i].hitbox.width+1;
+                ponto_checagem.y = inimigos[i].hitbox.y+inimigos[i].hitbox.height+1; 
+
+                if(CheckCollisionPointRec(ponto_checagem, escadas[j].hitbox)){ //se houver plataforma a frente
+                    inimigos[i].virar = 0;
+                    break;
+                }
+            }
+            else{ //se estiver indo para a esquerda
+                Vector2 ponto_checagem; //um ponto pra ver se há plataforma a frente ou não
+                ponto_checagem.x = inimigos[i].hitbox.x - 1;
+                ponto_checagem.y = inimigos[i].hitbox.y+inimigos[i].hitbox.height+1;
+
+                if(CheckCollisionPointRec(ponto_checagem, escadas[j].hitbox)){ //se houver plataforma a frente
+                    inimigos[i].virar = 0;
+                    break;
                 }
             }
             

@@ -138,7 +138,7 @@ int main(){
                             UpdateMusicStream(assets.musica);
 
                             //movimento do(s) inimigo(s)
-                            enemy_move(inimigos, plataformas, dt);
+                            enemy_move(inimigos, plataformas, escadas, dt);
 
                             //Fazendo checagens
                             colisao_plataformas(&player, plataformas);
