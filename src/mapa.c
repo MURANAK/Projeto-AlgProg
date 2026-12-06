@@ -204,14 +204,14 @@ void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta por
 Essa função desenha o plano de fundo em toda a área jogável
 */
 
-void desenhar_fundo(int lin, int col, Sprite sprites) {
+void desenhar_fundo(int lin, int col, LevelAssets assets) {
     ClearBackground(BLACK);
 
     //preenche o fundo da área jogável com a textura do fundo
     for (int i = 0; i < lin; i++) {
         for (int j = 0; j < col; j++) {
-            Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
-            DrawTextureRec(sprites.fundo, source, (Vector2){j * TAM_CELULA, i * TAM_CELULA}, WHITE);
+            Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+            DrawTextureRec(assets.fundo, source, (Vector2){j * TAM_CELULA, i * TAM_CELULA}, WHITE);
         }
     }
 }
@@ -227,19 +227,19 @@ na inicialização, é possível determinar até onde foi preenchido baseado nes
 ?Eu vou deixar pra você decidir como vai realmente desenhar os sprites na tela
 */
 
-void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], Sprite sprites){
+void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], LevelAssets assets){
     int i;
     
     //desenhando as plataformas
     for(i=0; plats[i].hitbox.width !=0 && plats[i].hitbox.height != 0; i++){
-        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
-        DrawTextureRec(sprites.plataforma, source, (Vector2){plats[i].hitbox.x, plats[i].hitbox.y}, WHITE);
+        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(assets.plataforma, source, (Vector2){plats[i].hitbox.x, plats[i].hitbox.y}, WHITE);
     }
 
     //desenhando as escadas
     for(i=0; escadas[i].hitbox.width !=0 && escadas[i].hitbox.height != 0; i++){
-        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
-        DrawTextureRec(sprites.escada, source, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
+        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(assets.escada, source, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
     }
 
     //desenhando os inimigos
@@ -247,13 +247,13 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
         int frame = (int)(GetTime() / DUR) % 2; //troca o frame a cada DUR segundos
         Rectangle source = {frame * TAM_CELULA, 0, inimigos[i].direcao * TAM_CELULA, TAM_CELULA};
         Rectangle dest = {inimigos[i].hitbox.x, inimigos[i].hitbox.y, TAM_CELULA, TAM_CELULA};
-        DrawTexturePro(sprites.inimigo, source, dest, (Vector2){0, 0}, 0, WHITE);
+        DrawTexturePro(assets.inimigo, source, dest, (Vector2){0, 0}, 0, WHITE);
     }
 
     //desenhando as portas
     for(i=0; i<2; i++){
-        Rectangle source = {sprites.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
-        DrawTextureRec(sprites.porta, source, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
+        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(assets.porta, source, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
     }
 }
 
@@ -262,7 +262,7 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
 /*
 Função separada pra ser chamada por último, fica por cima de todos os outros elementos do jogo
 */
-void desenhar_borda(int lin, int col, Sprite sprites) {
+void desenhar_borda(int lin, int col, LevelAssets assets) {
     //Variáveis pro DrawTexturePro
     Rectangle borda = {0, 0, TAM_CELULA, TAM_CELULA};
     Rectangle quina = {TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
@@ -271,19 +271,19 @@ void desenhar_borda(int lin, int col, Sprite sprites) {
     
     //Desenha todas as quinas, tem meia célula de deslocamento por conta do centro de rotação
     dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, 0 * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-    DrawTexturePro(sprites.borda, quina, dest, origem, 0, WHITE); //quina superior esquerda
+    DrawTexturePro(assets.borda, quina, dest, origem, 0, WHITE); //quina superior esquerda
     dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, 0 * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-    DrawTexturePro(sprites.borda, quina, dest, origem, 90, WHITE); //quina superior direita
+    DrawTexturePro(assets.borda, quina, dest, origem, 90, WHITE); //quina superior direita
     dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, (lin - 1) * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-    DrawTexturePro(sprites.borda, quina, dest, origem, 180, WHITE); //quina inferior direita
+    DrawTexturePro(assets.borda, quina, dest, origem, 180, WHITE); //quina inferior direita
     dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, (lin - 1) * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-    DrawTexturePro(sprites.borda, quina, dest, origem, 270, WHITE); //quina inferior esquerda
+    DrawTexturePro(assets.borda, quina, dest, origem, 270, WHITE); //quina inferior esquerda
 
     for (int i = 1; i < lin - 1; i++) {
         dest = (Rectangle){0 * TAM_CELULA + TAM_CELULA / 2.0, i * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-        DrawTexturePro(sprites.borda, borda, dest, origem, 0, WHITE);
+        DrawTexturePro(assets.borda, borda, dest, origem, 0, WHITE);
 
         dest = (Rectangle){(col - 1) * TAM_CELULA + TAM_CELULA / 2.0, i * TAM_CELULA + TAM_CELULA / 2.0, TAM_CELULA, TAM_CELULA};
-        DrawTexturePro(sprites.borda, borda, dest, origem, 180, WHITE);
+        DrawTexturePro(assets.borda, borda, dest, origem, 180, WHITE);
     }
 }
