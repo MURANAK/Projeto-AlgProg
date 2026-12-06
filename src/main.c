@@ -37,9 +37,8 @@ int main(){
     //variáveis do placar e da troca de fase
     Placar placar = {0};
     Cronometro timer = {0};
-    int fase_atual = 1; //só para testar o gamer_over()
     int fase_rodando = 0;
-    int jogando = 1; //flag pra decidir quando fecha o jogo
+    int jogando, fase_atual;
     int sair = 0;
 
 
@@ -71,6 +70,8 @@ int main(){
                 case MENU_NOVO_JOGO:
                     //começa a tocar a música tema do jogo
                     PlayMusicStream(assets.musica);
+                    jogando = 1;
+                    fase_atual = 1;
                         
                     while(jogando){
                         phase_begin(&timer, &fase_rodando);
