@@ -3,6 +3,7 @@
 #include "ambiente.h"
 #include "obstaculos.h"
 #include "raylib.h"
+#include "assets.h"
 #include <stdlib.h>
 
 

@@ -8,19 +8,8 @@
 
 //TODO: porta de fim funcionar
 
-#define TAM_CELULA 16
 #define DUR 0.10 //duração de cada frame da animação
 
-typedef struct Sprite{
-    int tema;
-    Texture2D player;
-    Texture2D inimigo;
-    Texture2D plataforma;
-    Texture2D escada;
-    Texture2D porta;
-    Texture2D fundo;
-    Texture2D borda;
-} Sprite;
 
 typedef struct Plataforma{ //! eu tambem vou usar esse struct para pintar o fundo
     Rectangle hitbox;

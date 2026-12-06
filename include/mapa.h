@@ -5,6 +5,7 @@
 #include "raylib.h"
 #include "ambiente.h"
 #include "obstaculos.h"
+#include "assets.h"
 
 //TODO: mudança de fase
 
