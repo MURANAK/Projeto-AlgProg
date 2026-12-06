@@ -27,7 +27,7 @@ void phase_begin(Cronometro *timer, int *fase_rodando){
 	*fase_rodando = 1;
 }
 
-void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placar, int fase_atual, Cronometro *timer, int *fase_rodando){
+void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando){
 	int game_over = 0;
 
 	//verifica se o jogador ainda está vivo

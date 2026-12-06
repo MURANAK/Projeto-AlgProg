@@ -24,7 +24,7 @@ typedef struct Cronometro{
 
 void ficar_na_tela(Player *player, Vector2 tela);
 void phase_begin(Cronometro *timer, int *fase_rodando);
-void game_over(Player *player, Inimigo inimigos[], Porta portas[], Placar *placar, int fase_atual, Cronometro *timer, int *fase_rodando);
+void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando);
 void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando);
 void timer_func(Cronometro *timer);
 

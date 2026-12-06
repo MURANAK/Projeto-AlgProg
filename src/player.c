@@ -4,37 +4,41 @@
 #include "ambiente.h"
 #include "obstaculos.h"
 
+#define VEL 90.0f
+#define G 225.0f
+#define JUMP_POWER -110.0f
+
 //Para condensar tudo de movimento de jogador em uma única função
 void ficar_na_tela(Player *player, Vector2 tam_mapa);
-void player_move(Vector2 tam_mapa, Player *player, float vel, float dt, float jump_pow, float grav, Plataforma *plataformas, Escada *escadas){
-    player_climb(player, vel, dt, escadas);
+void player_move(Vector2 tam_mapa, Player *player, float dt, Plataforma *plataformas, Escada *escadas){
+    player_climb(player, escadas);
     if(player->mov_hor)
-        player_move_hor(player, vel, dt);
+        player_move_hor(player, dt);
     if(player->subida){
         if (IsKeyDown(KEY_UP))
-            player->hitbox.y -= vel*dt;
+            player->hitbox.y -= VEL*dt;
     }
     if(player->descida){
         if (IsKeyDown(KEY_DOWN))
-            player->hitbox.y += vel*dt;
+            player->hitbox.y += VEL*dt;
     }
-    player_jump(player, jump_pow, grav, dt, plataformas);
+    player_jump(player, dt, plataformas);
 
     ficar_na_tela(player, tam_mapa);
 }
 
-void player_move_hor(Player *player, float vel, float dt){
+void player_move_hor(Player *player, float dt){
     if (IsKeyDown(KEY_LEFT)) {
-        player->hitbox.x -= vel*dt;
+        player->hitbox.x -= VEL*dt;
         player->direcao = -1;
     }
     if (IsKeyDown(KEY_RIGHT)) {
-        player->hitbox.x += vel*dt;
+        player->hitbox.x += VEL*dt;
         player->direcao = 1;
     }
 }
 
-void player_jump(Player *player, float jump_pow, float grav, float dt, Plataforma *plataformas){
+void player_jump(Player *player, float dt, Plataforma *plataformas){
     player->is_on_ground = 0; //assume-se que o jogador não está no chão
 
     //vendo se o jogador está no chão
@@ -48,7 +52,7 @@ void player_jump(Player *player, float jump_pow, float grav, float dt, Plataform
     //jogador pula com espaço, só quando estiver no chão, não conta estar em escadas
     if(player->is_on_ground && IsKeyPressed(KEY_SPACE) && !(player->is_on_stair)){
         player->is_on_ground = 0;
-        player->acel_vertical = jump_pow;
+        player->acel_vertical = JUMP_POWER;
     }
 
     //para caso bata em alguma plataforma
@@ -64,14 +68,14 @@ void player_jump(Player *player, float jump_pow, float grav, float dt, Plataform
         player->acel_vertical = 0;
     }
 
-    //escadas são mágicas, gravidade não se aplica nelas, mas se o jogador estiver fora de uma escada e não estiver no chão, existe gravidade
+    //gravidade não se aplica em escadas, mas se o jogador estiver fora de uma escada e não estiver no chão, existe gravidade
     if(!(player->is_on_ground) && !(player->is_on_stair)){
-        player->acel_vertical += grav*dt;
+        player->acel_vertical += G*dt;
         player->hitbox.y += (player->acel_vertical)*dt;
     }
 }
 
-void player_climb(Player *player, float vel, float dt, Escada *escadas){
+void player_climb(Player *player, Escada *escadas){
     player->is_on_stair = 0;//assume-se que o jogador não está na escada
 
     /*

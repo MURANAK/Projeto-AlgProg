@@ -4,7 +4,7 @@
 
 void rank_player(Placar placar);
 int read_placar(Placar placar, int *nro, Placar *rank);
-void add_player(Placar placar, int nro, Placar *rank);
+void add_player(int nro, Placar *rank);
 void show_placar();
 
 #endif

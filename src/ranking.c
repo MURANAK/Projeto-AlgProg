@@ -37,7 +37,7 @@ void rank_player(Placar placar){
         }
 
         //adiciona ele o ranking
-        add_player(placar, nro, rank);
+        add_player(nro, rank);
     }
 }
 
@@ -72,7 +72,7 @@ int read_placar(Placar placar, int *nro, Placar *rank){
     
 }
 
-void add_player(Placar placar, int nro, Placar *rank){
+void add_player(int nro, Placar *rank){
     //faz um bubble sort do vetor
     int i, trocou, fim;
     double aux;
