@@ -13,7 +13,7 @@ typedef struct MenuAssets
     Music musica;
 } MenuAssets;
 
-typedef struct Sprite{
+typedef struct LevelAssets{
     int tema;
     Texture2D player;
     Texture2D inimigo;
@@ -22,13 +22,20 @@ typedef struct Sprite{
     Texture2D porta;
     Texture2D fundo;
     Texture2D borda;
-} Sprite;
+    Music musica;
+} LevelAssets;
 
 //Essa função carrega todos os arquivos de textura e áudio do menu
 MenuAssets menu_carregar(void);
 
 //Essa função descarrega todos os arquivos de textura e áudio do menu
 void menu_descarregar(MenuAssets *menu);
+
+//Essa função carrega todos os arquivos de textura e áudio dos levels
+LevelAssets level_carregar(void);
+
+//Essa função descarrega todos os arquivos de textura e áudio dos levels
+void level_descarregar(LevelAssets *assets);
 
 
 #endif

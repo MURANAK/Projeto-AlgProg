@@ -23,31 +23,10 @@ int main(){
     InitWindow(LARGURA, ALTURA, "JOGO");
     SetTargetFPS(60);
     ToggleFullscreen(); //tela cheia pq sim
-
-    //prepara o jogo pra tocar música e carrega o arquivo de áudio
-    InitAudioDevice();
-    Music main_theme = LoadMusicStream("resources/music/main_theme.ogg");
-    SetMusicVolume(main_theme, 1);
-\
-    //importa todas as texturas
-    Texture2D player_char = LoadTexture("resources/sprites/player.png");
-    Texture2D inimigo = LoadTexture("resources/sprites/goblin.png");
-    Texture2D plat_tile = LoadTexture("resources/sprites/floor_tile.png");
-    Texture2D escada_tile = LoadTexture("resources/sprites/stair_tile.png");
-    Texture2D porta_tile = LoadTexture("resources/sprites/door_tile.png");
-    Texture2D fundo = LoadTexture("resources/sprites/background.png");
-    Texture2D borda = LoadTexture("resources/sprites/border.png");
-
-    //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
-    SetTextureFilter(player_char, TEXTURE_FILTER_POINT);
-    SetTextureFilter(inimigo, TEXTURE_FILTER_POINT);
-    SetTextureFilter(plat_tile, TEXTURE_FILTER_POINT);
-    SetTextureFilter(escada_tile, TEXTURE_FILTER_POINT);
-    SetTextureFilter(porta_tile, TEXTURE_FILTER_POINT);
-    SetTextureFilter(fundo, TEXTURE_FILTER_POINT);
-    SetTextureFilter(borda, TEXTURE_FILTER_POINT);
-
-    Sprite sprites = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda};
+    InitAudioDevice(); //prepara o jogo pra tocar músicas
+   
+    //carrega todos os assets do jogo e salva na struct assets
+    LevelAssets assets = level_carregar();
 
     //importante para as funções de gerar e desenhar mapa, guarda a largura e altura da tela
     //?deixei assim em vez de usar os defines, pra no futuro ser possivel sair e entrar da tela cheia
@@ -91,7 +70,7 @@ int main(){
             switch (menu_executar(&menu)) {
                 case MENU_NOVO_JOGO:
                     //começa a tocar a música tema do jogo
-                    PlayMusicStream(main_theme);
+                    PlayMusicStream(assets.musica);
                         
                     while(jogando){
                         phase_begin(&timer, &fase_rodando);
@@ -99,7 +78,7 @@ int main(){
                         //!Processamento do mapa/fase
 
                         //define qual vai ser a textura dos tiles do mapa
-                        sprites.tema = fase_atual - 1;
+                        assets.tema = fase_atual - 1;
 
                         //importa o texto do arquivo mapa1.txt
                         char *texto = LoadFileText(TextFormat("resources/maps/mapa%d.txt", fase_atual));
@@ -156,7 +135,7 @@ int main(){
                             atualizar_animacao(&player, dt);
 
                             //para atualizar o buffer do áudio
-                            UpdateMusicStream(main_theme);
+                            UpdateMusicStream(assets.musica);
 
                             //movimento do(s) inimigo(s)
                             enemy_move(inimigos, plataformas, dt);
@@ -175,12 +154,12 @@ int main(){
                             timer_func(&timer);
                             BeginDrawing();
                             BeginMode2D(camera);
-                            desenhar_fundo(lin, col, sprites);
-                            desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, sprites);
+                            desenhar_fundo(lin, col, assets);
+                            desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, assets);
                             Rectangle source = {player.frame * TAM_CELULA, player.is_on_stair * TAM_CELULA, player.direcao * TAM_CELULA, TAM_CELULA};
                             Rectangle dest = {pos.x, pos.y, TAM_CELULA, TAM_CELULA};
-                            DrawTexturePro(sprites.player, source, dest, (Vector2){0, 0}, 0, WHITE);
-                            desenhar_borda(lin, col, sprites);
+                            DrawTexturePro(assets.player, source, dest, (Vector2){0, 0}, 0, WHITE);
+                            desenhar_borda(lin, col, assets);
                             EndMode2D();
                             
                             //para desenhar timer
@@ -211,9 +190,7 @@ int main(){
     }
 
     menu_descarregar(&menu);
-    
-    UnloadTexture(player_char); UnloadTexture(plat_tile); UnloadTexture(escada_tile); UnloadTexture(porta_tile); UnloadTexture(inimigo); UnloadTexture(fundo); UnloadTexture(borda);
-    UnloadMusicStream(main_theme);
+    level_descarregar(&assets);
 
     //Fim do programa
     CloseAudioDevice();
