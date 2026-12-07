@@ -23,14 +23,16 @@ void ficar_na_tela(Player *player, Vector2 tam_mapa){
 
 }
 
-void phase_begin(Cronometro *timer, int *fase_rodando){
+void phase_begin(Cronometro *timer, int *fase_rodando, int *ativo){
 	timer->rodando = 1;
+	timer->pausado = 0;
 	timer->tempo_acumulado = 0.0; 
 	timer->tempo_inicial = GetTime();
 	*fase_rodando = 1;
+	*ativo = 1;
 }
 
-void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando, int *jogando){
+void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_rodando, int *jogando, int *ativo){
 	int game_over = 0;
 
 	//verifica se o jogador ainda está vivo
@@ -44,12 +46,13 @@ void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_roda
 		placar->tempo += timer->tempo_acumulado;
 		*fase_rodando = 0;
 		*jogando = 0;
+		*ativo = 0;
 		rank_player(*placar);
 	}
 
 }
 
-void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando, int *jogando){
+void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando, int *jogando, int *ativo){
 	if(ha_sobreposicao(player->hitbox, portas[1].hitbox)){
 		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
@@ -57,6 +60,7 @@ void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, 
 		placar->pontuacao += 1;
 		*fase_atual += 1;
 		*fase_rodando = 0;
+		*ativo = 0;
 
 		if(*fase_atual>N_FASES){
 			//!Incluir uma tela de game over boa
@@ -68,11 +72,23 @@ void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, 
 
 void timer_func(Cronometro *timer){
 	timer->tempo_atual = timer->tempo_acumulado;
-	if(timer->rodando)
+	if(timer->rodando){
 		timer->tempo_atual += GetTime() - timer->tempo_inicial;
 
 	int totalCentesimos = (int)(timer->tempo_atual * 100.0);
         timer->minutos   = (totalCentesimos / 6000) % 60;
         timer->segundos  = (totalCentesimos / 100) % 60;
         timer->centesimos = totalCentesimos % 100;
+	}
+}
+
+void pause(int *estado_jogo, Cronometro *timer){
+	if(IsKeyPressed(KEY_P)){
+		*estado_jogo = !(*estado_jogo);
+		timer->rodando = !(timer->rodando);
+		if(*estado_jogo == 0)
+			timer->tempo_acumulado += timer->tempo_atual;
+		if(*estado_jogo == 1)
+			timer->tempo_inicial = GetTime();
+	}
 }

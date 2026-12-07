@@ -15,11 +15,11 @@ void player_move(Vector2 tam_mapa, Player *player, float dt, Plataforma *platafo
     if(player->mov_hor)
         player_move_hor(player, dt);
     if(player->subida){
-        if (IsKeyDown(KEY_UP))
+        if (IsKeyDown(KEY_W))
             player->hitbox.y -= VEL*dt;
     }
     if(player->descida){
-        if (IsKeyDown(KEY_DOWN))
+        if (IsKeyDown(KEY_S))
             player->hitbox.y += VEL*dt;
     }
     player_jump(player, dt, plataformas);
@@ -28,11 +28,11 @@ void player_move(Vector2 tam_mapa, Player *player, float dt, Plataforma *platafo
 }
 
 void player_move_hor(Player *player, float dt){
-    if (IsKeyDown(KEY_LEFT)) {
+    if (IsKeyDown(KEY_A)) {
         player->hitbox.x -= VEL*dt;
         player->direcao = -1;
     }
-    if (IsKeyDown(KEY_RIGHT)) {
+    if (IsKeyDown(KEY_D)) {
         player->hitbox.x += VEL*dt;
         player->direcao = 1;
     }
@@ -121,9 +121,9 @@ void atualizar_animacao(Player *player, float dt){
 
     //testa se está na subindo ou parado na escada, só anima se estiver subindo
     if (player->is_on_stair) {
-        andando = IsKeyDown(KEY_UP) || IsKeyDown(KEY_DOWN);
+        andando = IsKeyDown(KEY_W) || IsKeyDown(KEY_S);
     } else {
-        andando = IsKeyDown(KEY_LEFT) || IsKeyDown(KEY_RIGHT);
+        andando = IsKeyDown(KEY_A) || IsKeyDown(KEY_D);
     }
 
     if (andando) {

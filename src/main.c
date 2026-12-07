@@ -38,7 +38,7 @@ int main(){
     Placar placar = {0};
     Cronometro timer = {0};
     int fase_rodando = 0;
-    int jogando, fase_atual;
+    int jogando, fase_atual, jogo_ativo;
     int sair = 0;
 
 
@@ -74,7 +74,7 @@ int main(){
                     fase_atual = 1;
                         
                     while(jogando){
-                        phase_begin(&timer, &fase_rodando);
+                        phase_begin(&timer, &fase_rodando, &jogo_ativo);
 
                         //!Processamento do mapa/fase
 
@@ -122,53 +122,62 @@ int main(){
                         Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0};
 
                         //!processamento dos frames e movimentação
-                        while (fase_rodando && !WindowShouldClose()) {
-                            //movimentos
-                            /*
-                            Com o delta time(dt) eu consigo definir a velocidade de acordo com quanto tempo demora para carregar
-                            uma frame, em vez de quantas frames por segundo. Sem isso, a movimento do jogador é valocidae*FPS, então
-                            um computador com FPS maior se move mais. Com o dt acaba igualando. É meio confuso, eu recomendo você pesquisar
-                            sobre isso pra entender melhor
-                            */
+                        while(jogo_ativo){
+                            Vector2 pos;
+                            if (fase_rodando) {
+                                //movimentos
+                                /*
+                                Com o delta time(dt) eu consigo definir a velocidade de acordo com quanto tempo demora para carregar
+                                uma frame, em vez de quantas frames por segundo. Sem isso, a movimento do jogador é valocidae*FPS, então
+                                um computador com FPS maior se move mais. Com o dt acaba igualando. É meio confuso, eu recomendo você pesquisar
+                                sobre isso pra entender melhor
+                                */
 
-                            float dt = GetFrameTime();
-                            player_move(tam_mapa, &player, dt, plataformas, escadas);
-                            atualizar_animacao(&player, dt);
+                                float dt = GetFrameTime();
+                                player_move(tam_mapa, &player, dt, plataformas, escadas);
+                                atualizar_animacao(&player, dt);
 
-                            //para atualizar o buffer do áudio
-                            UpdateMusicStream(assets.musica);
+                                //para atualizar o buffer do áudio
+                                UpdateMusicStream(assets.musica);
 
-                            //movimento do(s) inimigo(s)
-                            enemy_move(inimigos, plataformas, escadas, dt);
+                                //movimento do(s) inimigo(s)
+                                enemy_move(inimigos, plataformas, escadas, dt);
 
-                            //Fazendo checagens
-                            colisao_plataformas(&player, plataformas);
-                            perder_vida(&player, inimigos);
-                            game_over(&player, &placar, &timer, &fase_rodando, &jogando);
-                            phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando, &jogando);
+                                //Fazendo checagens
+                                colisao_plataformas(&player, plataformas);
+                                perder_vida(&player, inimigos);
+                                game_over(&player, &placar, &timer, &fase_rodando, &jogando, &jogo_ativo);
+                                phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando, &jogando, &jogo_ativo);
 
-                            //Atualização da frame
-                            Vector2 pos = {
-                                roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0),
-                                roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA)
-                            }; //calcula a posição pro sprite do player sempre centralizado e "no pé" da hitbox
-                            timer_func(&timer);
+                                //Atualização da frame
+                                //calcula a posição pro sprite do player sempre centralizado e "no pé" da hitbox
+                                pos.x = roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0);
+                                pos.y = roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA);
+                                
+                                timer_func(&timer);
+                            }
+                            pause(&fase_rodando, &timer);
                             BeginDrawing();
-                            BeginMode2D(camera);
-                            desenhar_fundo(lin, col, assets);
-                            desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, assets);
-                            Rectangle source = {player.frame * TAM_CELULA, player.is_on_stair * TAM_CELULA, player.direcao * TAM_CELULA, TAM_CELULA};
-                            Rectangle dest = {pos.x, pos.y, TAM_CELULA, TAM_CELULA};
-                            DrawTexturePro(assets.player, source, dest, (Vector2){0, 0}, 0, WHITE);
-                            desenhar_borda(lin, col, assets);
-                            EndMode2D();
-                            
-                            //para desenhar timer
-                            int tamanhoFonte = 40, margem = 20;
-                            const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
-                            int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
-                            int x = ScreenSize.x - larguraTexto - margem;
-                            DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
+                            if(fase_rodando){
+                                BeginMode2D(camera);
+                                desenhar_fundo(lin, col, assets);
+                                desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, assets);
+                                Rectangle source = {player.frame * TAM_CELULA, player.is_on_stair * TAM_CELULA, player.direcao * TAM_CELULA, TAM_CELULA};
+                                Rectangle dest = {pos.x, pos.y, TAM_CELULA, TAM_CELULA};
+                                DrawTexturePro(assets.player, source, dest, (Vector2){0, 0}, 0, WHITE);
+                                desenhar_borda(lin, col, assets);
+                                EndMode2D();
+                                
+                                //para desenhar timer
+                                int tamanhoFonte = 40, margem = 20;
+                                const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
+                                int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
+                                int x = ScreenSize.x - larguraTexto - margem;
+                                DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
+                            }
+                            else{ //desenho para o menu de pause
+                                ClearBackground(RAYWHITE);
+                            }
                             EndDrawing();
                         }
 
