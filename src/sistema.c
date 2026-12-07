@@ -25,7 +25,6 @@ void ficar_na_tela(Player *player, Vector2 tam_mapa){
 
 void phase_begin(Cronometro *timer, int *fase_rodando, int *ativo){
 	timer->rodando = 1;
-	timer->pausado = 0;
 	timer->tempo_acumulado = 0.0; 
 	timer->tempo_inicial = GetTime();
 	*fase_rodando = 1;
