@@ -83,7 +83,7 @@ void timer_func(Cronometro *timer){
 }
 
 void pause(int *estado_jogo, Cronometro *timer){
-	if(IsKeyPressed(KEY_P)){
+	if(IsKeyPressed(KEY_TAB)){
 		*estado_jogo = !(*estado_jogo);
 		timer->rodando = !(timer->rodando);
 		if(*estado_jogo == 0)
