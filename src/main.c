@@ -170,10 +170,15 @@ int main(){
                                 
                                 //para desenhar timer
                                 int tamanhoFonte = 40, margem = 20;
-                                const char *texto = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
+                                const char *tempo = TextFormat("%02d:%02d.%02d", timer.minutos, timer.segundos, timer.centesimos);
                                 int larguraTexto = MeasureText("00:00.00", tamanhoFonte);
                                 int x = ScreenSize.x - larguraTexto - margem;
-                                DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
+                                DrawText(tempo, x, margem, tamanhoFonte, WHITE);
+
+                                //para desenhar o numero da fase
+                                const char *fase = TextFormat("Fase %d", fase_atual);
+                                x = margem;
+                                DrawText(fase, x, margem, tamanhoFonte, WHITE);
                             }
                             else if (jogo_ativo){ //desenho para o menu de pause
                                 ClearBackground(RAYWHITE);
