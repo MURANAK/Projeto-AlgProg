@@ -23,6 +23,7 @@ typedef struct LevelAssets{
     Texture2D fundo;
     Texture2D borda;
     Music musica;
+    Texture2D endscreen;
 } LevelAssets;
 
 //Essa função carrega todos os arquivos de textura e áudio do menu

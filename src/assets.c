@@ -40,6 +40,7 @@ LevelAssets level_carregar(void){
     Texture2D porta_tile = LoadTexture("resources/sprites/door_tile.png");
     Texture2D fundo = LoadTexture("resources/sprites/background.png");
     Texture2D borda = LoadTexture("resources/sprites/border.png");
+    Texture2D endscreen = LoadTexture("resources/sprites/endscreen.png");
 
     //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
     SetTextureFilter(player_char, TEXTURE_FILTER_POINT);
@@ -49,13 +50,15 @@ LevelAssets level_carregar(void){
     SetTextureFilter(porta_tile, TEXTURE_FILTER_POINT);
     SetTextureFilter(fundo, TEXTURE_FILTER_POINT);
     SetTextureFilter(borda, TEXTURE_FILTER_POINT);
+    SetTextureFilter(endscreen, TEXTURE_FILTER_POINT);
 
     Music main_theme = LoadMusicStream("resources/music/main_theme.ogg");
     SetMusicVolume(main_theme, 1);
 
-    LevelAssets assets = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda, main_theme};
+    LevelAssets assets = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda, main_theme, endscreen};
     return assets;
 }
+
 
 void level_descarregar(LevelAssets *assets){
 
@@ -68,5 +71,6 @@ void level_descarregar(LevelAssets *assets){
     UnloadTexture(assets->fundo); 
     UnloadTexture(assets->borda);
     UnloadMusicStream(assets->musica);
+    UnloadTextLines(assets->endscreen);
     return;
 }

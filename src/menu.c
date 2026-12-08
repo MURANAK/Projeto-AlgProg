@@ -85,3 +85,33 @@ OpcoesMenu menu_executar(MenuAssets *menu){
     }
     return (OpcoesMenu)selecionou;
 }
+
+
+void end_screen(int vitoria, LevelAssets assets){
+    int tela_x = GetScreenWidth();
+    int tela_y = GetScreenHeight();
+
+    //separa o sprite do game over, 0 = game over, 1 = you won
+    int endscreen_w = assets.endscreen.width / 2;
+    int endscreen_h = assets.endscreen.height;
+    Rectangle frame = { (vitoria ? 1 : 0) * endscreen_w, 0, endscreen_w, endscreen_h };
+
+    //faz aparecer ocupando uma certa porcentagem da tela
+    int resize_w = (int)(tela_x * 0.3); //O 0.3 é a porcentagem
+    int resize_h = resize_w * endscreen_h / endscreen_w;
+    Rectangle dest = { (tela_x - resize_w) / 2, (tela_y - resize_h) / 2, resize_w, resize_h };   //centro exato da tela
+
+    int prosseguir = 0;
+
+    while (!prosseguir){
+
+        BeginDrawing();
+        ClearBackground(BLACK);
+        DrawTexturePro(assets.endscreen, frame, dest, (Vector2){0, 0}, 0, WHITE);
+        EndDrawing();
+
+        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)){
+            prosseguir = 1;
+        }
+    }
+}

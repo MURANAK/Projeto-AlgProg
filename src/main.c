@@ -189,6 +189,12 @@ int main(){
 
                         free(Mapa); free(plataformas); free(escadas); free(inimigos);
 
+                        if (player.vida <= 0 || fase_atual > N_FASES) {
+                            StopMusicStream(assets.musica);
+                            end_screen(player.vida > 0, assets);
+                            rank_player(placar);
+                        }
+
                         if (WindowShouldClose() || !FileExists(TextFormat("resources/maps/mapa%d.txt", fase_atual))) {
                             jogando = 0;
                         }

@@ -15,7 +15,7 @@ typedef enum OpcoesMenu {
 }  OpcoesMenu;
 
 OpcoesMenu menu_executar(MenuAssets *menu);
-
+void end_screen(int vitoria, LevelAssets assets);
 
 
 #endif

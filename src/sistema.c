@@ -8,8 +8,6 @@
 #include "ranking.h"
 #include <time.h>
 
-#define N_FASES 2
-
 void ficar_na_tela(Player *player, Vector2 tam_mapa){
     //Para teletransportar o jogador para o lado oposto ao sair totalmente da tela
 	if((player->hitbox.x+player->hitbox.width)>tam_mapa.x)
@@ -45,7 +43,7 @@ void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_roda
 		*fase_rodando = 0;
 		*jogando = 0;
 		*ativo = 0;
-		rank_player(*placar);
+		//rank_player(*placar);
 	}
 
 }
@@ -63,7 +61,7 @@ void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, 
 		if(*fase_atual>N_FASES){
 			//!Incluir uma tela de game over boa
 			*jogando = 0;
-			rank_player(*placar);
+			//rank_player(*placar);
 		}
 	}
 }

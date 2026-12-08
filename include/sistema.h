@@ -8,6 +8,8 @@
 #include "ambiente.h"
 #include <time.h>
 
+#define N_FASES 2
+
 typedef struct Placar { 
     char nome[21];
     double pontuacao; 
