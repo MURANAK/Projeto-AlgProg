@@ -175,7 +175,7 @@ int main(){
                                 int x = ScreenSize.x - larguraTexto - margem;
                                 DrawText(texto, x, margem, tamanhoFonte, DARKGRAY);
                             }
-                            else{ //desenho para o menu de pause
+                            else if (jogo_ativo){ //desenho para o menu de pause
                                 ClearBackground(RAYWHITE);
                             }
                             EndDrawing();
