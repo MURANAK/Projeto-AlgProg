@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stddef.h>
 #include <string.h>
+#include <math.h>
 
 #define RANKING "resources/ranking/placar.bin"
 #define TAM 10 //maximo de jogadores no ranking
@@ -19,7 +20,7 @@ void rank_player(Placar placar,MenuAssets menu){
     //multiplicando por 1000 para dar um numero mais substancial
     if(placar.pontuacao>0){
         double media = placar.tempo/placar.pontuacao;
-        placar.pontuacao = (placar.pontuacao*1000)/media;
+        placar.pontuacao = ((double)pow((int)placar.pontuacao, (int)placar.pontuacao))/media; //aumenta de forma exponencial, para recompensar quem passa por mais níveis
     }
     else placar.pontuacao = 0; //Quem não passar da primeira fase não ganha ponto
     int nro = 0; //quantidade de resgitros no placar
