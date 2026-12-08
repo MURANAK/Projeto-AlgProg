@@ -71,6 +71,6 @@ void level_descarregar(LevelAssets *assets){
     UnloadTexture(assets->fundo); 
     UnloadTexture(assets->borda);
     UnloadMusicStream(assets->musica);
-    UnloadTextLines(assets->endscreen);
+    UnloadTexture(assets->endscreen);
     return;
 }

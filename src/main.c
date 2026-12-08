@@ -189,6 +189,7 @@ int main(){
 
                         free(Mapa); free(plataformas); free(escadas); free(inimigos);
 
+                        //testa as duas condições de fim de jogo e define qual vai ser a tela final baseado nisso
                         if (player.vida <= 0 || fase_atual > N_FASES) {
                             StopMusicStream(assets.musica);
                             end_screen(player.vida > 0, assets);
