@@ -14,21 +14,32 @@
 static FILE *arquivo;
 
 void rank_player(Placar placar){
-    //calcula a pontuação com base no tempo e na quantidade de fases concluidas (as quais ja estão salvas no campo)
-    placar.pontuacao *= (1/placar.tempo);
+    //calcula a pontuação com base na media dos tempos das fases concluidas e na quantidade de fases concluidas (as quais ja estão salvas no campo)
+    //multiplicando por 1000 para dar um numero mais substancial
+    if(placar.pontuacao>0){
+        double media = placar.tempo/placar.pontuacao;
+        placar.pontuacao = (placar.pontuacao*1000)/media;
+    }
+    else placar.pontuacao = 0; //Quem não passar da primeira fase não ganha ponto
     int nro = 0; //quantidade de resgitros no placar
     Placar rank[TAM+1] = {0}; //os registros do placar
 
     if(read_placar(placar, &nro, rank) == 1){
-        /*int confirmado = 0;
+        int confirmado = 0;
         int nome_atual = 0;
         int car;
         //Até o jogador apertar ENTER ou o nome atingir o limite de 20 caracteres, ele registra o nome
         while(!confirmado && nome_atual<=NOME){
-            car = GetCharPressed();
-            placar.nome[nome_atual] = (char)car;
-            placar.nome[nome_atual+1] = '\0';
-            nome_atual++;
+            int car = GetCharPressed();        // pega o primeiro caractere do frame
+
+            while(car > 0){                    // esvazia a fila
+                if(car >= 32 && car <= 125 && nome_atual < NOME){
+                    placar.nome[nome_atual] = (char)car;
+                    nome_atual++;
+                    placar.nome[nome_atual] = '\0';
+                }
+                car = GetCharPressed();        // pega o próximo
+            }
 
             if(IsKeyPressed(KEY_BACKSPACE) && nome_atual>0){
                 nome_atual--;
@@ -37,10 +48,15 @@ void rank_player(Placar placar){
 
             if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && nome_atual > 0)
                 confirmado = 1;
-        }*/
-       BeginDrawing();
-       ClearBackground(YELLOW);
-       EndDrawing();
+
+            BeginDrawing();
+            ClearBackground(YELLOW);
+            DrawText("Digite seu nome e aperte ENTER:", 40, 40, 40, BLACK);
+            DrawText(placar.nome, 40, 120, 40, BLACK);
+            EndDrawing();
+        }
+       
+        strcpy(rank[nro].nome, placar.nome);
 
         //adiciona ele o ranking
         add_player(nro, rank);
@@ -59,8 +75,9 @@ int read_placar(Placar placar, int *nro, Placar *rank){
     int i = 0;
     arquivo = fopen(RANKING, "rb");
 
-    if(!arquivo){
-        return 0; //retorna falso, pois não conseguiu ler o arquivo
+    if(!arquivo){ //caso o arquivo não exista, adiciona o jogador como primeiro lugar
+        rank[0] = placar;
+        return 1;
     }
     
     //Lendo o arquivo de ranking, vendo se o jogador está entre os top 10
@@ -89,27 +106,15 @@ int read_placar(Placar placar, int *nro, Placar *rank){
 void add_player(int nro, Placar *rank){
     //faz um bubble sort do vetor
     int i, trocou, fim;
-    double aux_t, aux_p;
-    char aux_n[NOME+1];
+    Placar aux;
     fim = nro;
     do{
         trocou = 0;
         for(i=0; i<fim; i++){
             if(rank[i].pontuacao<rank[i+1].pontuacao){
-                //Troca as pontuações
-                aux_p = rank[i].pontuacao;
-                rank[i].pontuacao = rank[i+1].pontuacao;
-                rank[i+1].pontuacao = aux_p;
-
-                //Troca os tempos
-                aux_t = rank[i].tempo;
-                rank[i].tempo = rank[i+1].tempo;
-                rank[i+1].tempo = aux_t;
-
-                //Troca os nomes
-                strcpy(aux_n, rank[i].nome);
-                strcpy(rank[i].nome, rank[i+1].nome);
-                strcpy(rank[i+1].nome, aux_n);
+                aux = rank[i];
+                rank[i] = rank[i+1];
+                rank[i+1] = aux;
                 trocou = 1;
             }
         }
@@ -142,7 +147,16 @@ void show_placar(){
     }
 
     //!Pode colocar aqui para desenhar na tela o raking atual
-    BeginDrawing();
-    ClearBackground(GREEN);
-    EndDrawing();
+    int exit = 0;
+    while(!exit){
+        BeginDrawing();
+        ClearBackground(GREEN);
+        DrawText("RANKING - aperte ESPACO para sair", 40, 40, 40, BLACK);
+        for(int j = 0; j < i; j++){
+            DrawText(TextFormat("%d. %s %.2lf", j+1, ranking[j].nome,ranking[j].pontuacao), 40, 120 + j*50, 40, BLACK);
+        }
+        EndDrawing();
+
+        if(IsKeyPressed(KEY_SPACE)) exit = 1;
+    }
 }

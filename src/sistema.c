@@ -42,7 +42,6 @@ void game_over(Player *player, Placar *placar, Cronometro *timer, int *fase_roda
 		//!Incluir uma tela de game over ruim
 		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
 		timer->rodando = 0;
-		placar->tempo += timer->tempo_acumulado;
 		*fase_rodando = 0;
 		*jogando = 0;
 		*ativo = 0;

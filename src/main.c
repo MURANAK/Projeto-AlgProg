@@ -72,6 +72,7 @@ int main(){
                     PlayMusicStream(assets.musica);
                     jogando = 1;
                     fase_atual = 1;
+                    placar = (Placar){0};
                         
                     while(jogando){
                         phase_begin(&timer, &fase_rodando, &jogo_ativo);
@@ -156,7 +157,7 @@ int main(){
                                 
                                 timer_func(&timer);
                             }
-                            pause(&fase_rodando, &timer);
+                            if (jogo_ativo) pause(&fase_rodando, &timer);
                             BeginDrawing();
                             if(fase_rodando){
                                 BeginMode2D(camera);
