@@ -30,7 +30,7 @@ void rank_player(Placar placar,MenuAssets menu){
         int confirmado = 0;
         int nome_atual = 0;
         //Até o jogador apertar ENTER ou o nome atingir o limite de 20 caracteres, ele registra o nome
-        while(!confirmado && nome_atual<=NOME){
+        while(!confirmado && nome_atual<=NOME && !WindowShouldClose()){
             int car = GetCharPressed();        // pega o primeiro caractere do frame
 
             while(car > 0){                    // esvazia a fila
@@ -155,7 +155,7 @@ void show_placar(MenuAssets menu){
     PlayMusicStream(menu.ranking_theme);
 
     int exit = 0;
-    while(!exit){
+    while(!exit && !WindowShouldClose()){
         UpdateMusicStream(menu.ranking_theme);
         BeginDrawing();
         ClearBackground(BLACK);
