@@ -9,16 +9,20 @@ MenuAssets menu_carregar(void){
     Texture2D titulo = LoadTexture("resources/sprites/menu_title.png");
     Texture2D botoes = LoadTexture("resources/sprites/menu_buttons.png");
     Texture2D background = LoadTexture("resources/sprites/menu_background.png");
+    Texture2D ranking = LoadTexture("resources/sprites/ranking.png");
 
     //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
     SetTextureFilter(titulo, TEXTURE_FILTER_POINT);
     SetTextureFilter(botoes, TEXTURE_FILTER_POINT);
     SetTextureFilter(background, TEXTURE_FILTER_POINT);
+    SetTextureFilter(ranking, TEXTURE_FILTER_POINT);
 
-    Music musica = LoadMusicStream("resources/music/menu_theme.ogg");
-    SetMusicVolume(musica, 1);
+    Music main_theme = LoadMusicStream("resources/music/menu_theme.ogg");
+    SetMusicVolume(main_theme, 1);
+    Music ranking_theme = LoadMusicStream("resources/music/ranking.ogg");
+    SetMusicVolume(ranking_theme, 1);
 
-    MenuAssets menu = {titulo, botoes, background, musica};
+    MenuAssets menu = {titulo, botoes, background, main_theme, ranking, ranking_theme};
     return menu;
 }
 
@@ -27,7 +31,9 @@ void menu_descarregar(MenuAssets *menu){
     UnloadTexture(menu->titulo);
     UnloadTexture(menu->botoes);
     UnloadTexture(menu->background);
-    UnloadMusicStream(menu->musica);
+    UnloadMusicStream(menu->main_theme);
+    UnloadTexture(menu->ranking);
+    UnloadMusicStream(menu->ranking_theme);
 }
 
 LevelAssets level_carregar(void){
@@ -54,8 +60,12 @@ LevelAssets level_carregar(void){
 
     Music main_theme = LoadMusicStream("resources/music/main_theme.ogg");
     SetMusicVolume(main_theme, 1);
+    Music vitoria = LoadMusicStream("resources/music/you_won.ogg");
+    SetMusicVolume(vitoria, 1);
+    Music derrota = LoadMusicStream("resources/music/game_over.ogg");
+    SetMusicVolume(derrota, 1);
 
-    LevelAssets assets = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda, main_theme, endscreen};
+    LevelAssets assets = {0, player_char, inimigo, plat_tile, escada_tile, porta_tile, fundo, borda, main_theme, endscreen, vitoria, derrota};
     return assets;
 }
 

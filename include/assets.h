@@ -10,10 +10,13 @@ typedef struct MenuAssets
     Texture2D titulo;
     Texture2D botoes;
     Texture2D background;
-    Music musica;
+    Music main_theme;
+    Texture2D ranking;
+    Music ranking_theme;
 } MenuAssets;
 
 typedef struct LevelAssets{
+    //assets do mapa
     int tema;
     Texture2D player;
     Texture2D inimigo;
@@ -23,7 +26,11 @@ typedef struct LevelAssets{
     Texture2D fundo;
     Texture2D borda;
     Music musica;
+    
+    //assets da tela de end game
     Texture2D endscreen;
+    Music vitoria;
+    Music derrota;
 } LevelAssets;
 
 //Essa função carrega todos os arquivos de textura e áudio do menu

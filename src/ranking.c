@@ -1,6 +1,7 @@
 #include "ranking.h"
 #include "sistema.h"
 #include "raylib.h"
+#include "menu.h"
 #include <stdio.h>
 #include <stddef.h>
 #include <string.h>
@@ -13,7 +14,7 @@
 //Adicionando o static na frente como boa prática para mostrar que é privada a esse modulo
 static FILE *arquivo;
 
-void rank_player(Placar placar){
+void rank_player(Placar placar,MenuAssets menu){
     //calcula a pontuação com base na media dos tempos das fases concluidas e na quantidade de fases concluidas (as quais ja estão salvas no campo)
     //multiplicando por 1000 para dar um numero mais substancial
     if(placar.pontuacao>0){
@@ -27,7 +28,6 @@ void rank_player(Placar placar){
     if(read_placar(placar, &nro, rank) == 1){
         int confirmado = 0;
         int nome_atual = 0;
-        int car;
         //Até o jogador apertar ENTER ou o nome atingir o limite de 20 caracteres, ele registra o nome
         while(!confirmado && nome_atual<=NOME){
             int car = GetCharPressed();        // pega o primeiro caractere do frame
@@ -50,9 +50,14 @@ void rank_player(Placar placar){
                 confirmado = 1;
 
             BeginDrawing();
-            ClearBackground(YELLOW);
-            DrawText("Digite seu nome e aperte ENTER:", 40, 40, 40, BLACK);
-            DrawText(placar.nome, 40, 120, 40, BLACK);
+            ClearBackground(BLACK);
+            Camera2D camera = camera_quadrada();
+            BeginMode2D(camera);
+            DrawTexture(menu.ranking, 0, 0, WHITE);
+            DrawText("Digite seu nome e", 16, 16, 8, BLACK);
+            DrawText("aperte ENTER:", 16, 24, 8, BLACK);
+            DrawText(placar.nome, 32, 32, 8, BLACK);
+            EndMode2D();
             EndDrawing();
         }
        
@@ -62,11 +67,11 @@ void rank_player(Placar placar){
         add_player(nro, rank);
 
         //mostra o placar atual
-        show_placar();
+        show_placar(menu);
     }
     else{
         //só mostra o ranking atual
-        show_placar();
+        show_placar(menu);
     }
 }
 
@@ -81,7 +86,7 @@ int read_placar(Placar placar, int *nro, Placar *rank){
     }
     
     //Lendo o arquivo de ranking, vendo se o jogador está entre os top 10
-    while(fread(&rank[i], sizeof(Placar), 1, arquivo) == 1){
+    while(i < TAM && fread(&rank[i], sizeof(Placar), 1, arquivo) == 1){
         (*nro)++;
 
         if(rank[i].pontuacao<placar.pontuacao)
@@ -133,30 +138,37 @@ void add_player(int nro, Placar *rank){
     fclose(arquivo);
 }
 
-void show_placar(){
+void show_placar(MenuAssets menu){
     Placar ranking[TAM] = {0};
     int i = 0;
     arquivo = fopen(RANKING, "rb");
 
     if(arquivo){
-        while(fread(&ranking[i], sizeof(Placar), 1, arquivo) == 1){
+        while(i < TAM && fread(&ranking[i], sizeof(Placar), 1, arquivo) == 1){
             i++;
         }
 
         fclose(arquivo);
     }
 
-    //!Pode colocar aqui para desenhar na tela o raking atual
+    PlayMusicStream(menu.ranking_theme);
+
     int exit = 0;
     while(!exit){
+        UpdateMusicStream(menu.ranking_theme);
         BeginDrawing();
-        ClearBackground(GREEN);
-        DrawText("RANKING - aperte ESPACO para sair", 40, 40, 40, BLACK);
+        ClearBackground(BLACK);
+        BeginMode2D(camera_quadrada());
+        DrawTexture(menu.ranking, 0, 0, WHITE);
+        DrawText("RANKING - aperte", 16, 16, 8, BLACK);
+        DrawText("ESPACO para sair", 16, 24, 8, BLACK);
         for(int j = 0; j < i; j++){
-            DrawText(TextFormat("%d. %s %.2lf", j+1, ranking[j].nome,ranking[j].pontuacao), 40, 120 + j*50, 40, BLACK);
+            DrawText(TextFormat("%d. %s %.2lf", j+1, ranking[j].nome,ranking[j].pontuacao), 6, 32 + j*12, 8, BLACK);
         }
+        EndMode2D();
         EndDrawing();
 
         if(IsKeyPressed(KEY_SPACE)) exit = 1;
     }
+    StopMusicStream(menu.ranking_theme);
 }

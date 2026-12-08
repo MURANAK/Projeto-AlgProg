@@ -6,6 +6,8 @@
 #include "raylib.h"
 #include "assets.h"
 
+#define TAM_MENU 160 //o menu vai ser 160x160, oq seria equivalente a 10 tiles de uma fase
+
 //é tipo uma struct de constantes, é pra fazer ser fácil expandir o menu num futuro hipotético
 typedef enum OpcoesMenu {
     MENU_NOVO_JOGO, //começa com 0 e aumenta em 1 a cada item da lista
@@ -16,6 +18,7 @@ typedef enum OpcoesMenu {
 
 OpcoesMenu menu_executar(MenuAssets *menu);
 void end_screen(int vitoria, LevelAssets assets);
+Camera2D camera_quadrada(void);
 
 
 #endif

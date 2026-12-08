@@ -238,8 +238,14 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
 
     //desenhando as escadas
     for(i=0; escadas[i].hitbox.width !=0 && escadas[i].hitbox.height != 0; i++){
-        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        Rectangle source = {assets.tema * TAM_CELULA, escadas[i].direcao * TAM_CELULA, TAM_CELULA, TAM_CELULA};
         DrawTextureRec(assets.escada, source, (Vector2){escadas[i].hitbox.x, escadas[i].hitbox.y}, WHITE);
+    }
+
+    //desenhando as portas
+    for(i=0; i<2; i++){
+        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
+        DrawTextureRec(assets.porta, source, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
     }
 
     //desenhando os inimigos
@@ -248,12 +254,6 @@ void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta 
         Rectangle source = {frame * TAM_CELULA, 0, inimigos[i].direcao * TAM_CELULA, TAM_CELULA};
         Rectangle dest = {inimigos[i].hitbox.x, inimigos[i].hitbox.y, TAM_CELULA, TAM_CELULA};
         DrawTexturePro(assets.inimigo, source, dest, (Vector2){0, 0}, 0, WHITE);
-    }
-
-    //desenhando as portas
-    for(i=0; i<2; i++){
-        Rectangle source = {assets.tema * TAM_CELULA, 0, TAM_CELULA, TAM_CELULA};
-        DrawTextureRec(assets.porta, source, (Vector2){portas[i].hitbox.x, portas[i].hitbox.y}, WHITE);
     }
 }
 

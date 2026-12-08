@@ -193,7 +193,7 @@ int main(){
                         if (player.vida <= 0 || fase_atual > N_FASES) {
                             StopMusicStream(assets.musica);
                             end_screen(player.vida > 0, assets);
-                            rank_player(placar);
+                            rank_player(placar, menu);
                         }
 
                         if (WindowShouldClose() || !FileExists(TextFormat("resources/maps/mapa%d.txt", fase_atual))) {
@@ -203,7 +203,7 @@ int main(){
                     break;
 
                 case MENU_RANKING:
-                    show_placar();
+                    show_placar(menu);
                     break;
 
                 case MENU_SAIR:

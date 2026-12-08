@@ -4,8 +4,6 @@
 #include "assets.h"
 #include <math.h>
 
-#define TAM_MENU 160 //o menu vai ser 160x160, oq seria equivalente a 10 tiles de uma fase
-
 //dimensões dos relementos relacionados com desenhar o título
 #define LARG_TITULO 134
 #define ALT_TITULO 58
@@ -28,27 +26,20 @@ static Rectangle retangulo_botao(int i){
 }
 
 OpcoesMenu menu_executar(MenuAssets *menu){
-
-    //é utilizado pra centralizar o menu na tela e garantir que ele tenha o tamanho certo
-    Vector2 ScreenSize = {GetScreenWidth(), GetScreenHeight()};
-    Camera2D camera = {
-        .offset = {roundf(ScreenSize.x / 2), roundf(ScreenSize.y / 2)},
-        .target = {TAM_MENU / 2.0f, TAM_MENU / 2.0f},
-        .rotation = 0,
-        .zoom = fmaxf(1.0f, fminf(ScreenSize.x / TAM_MENU, ScreenSize.y / TAM_MENU))
-    };
+    
+    Camera2D camera = camera_quadrada();
 
     //flag que controla se o usuário selecionou alguma opção do menu e confirmou e qual foi a escolhida
     int selecionou = -1;
     int opcao = 0;
 
     //começa a tocar a música do menu
-    PlayMusicStream(menu->musica);
+    PlayMusicStream(menu->main_theme);
 
     while(selecionou == -1 && !WindowShouldClose()) {
 
         //para atualizar o buffer do áudio
-        UpdateMusicStream(menu->musica);
+        UpdateMusicStream(menu->main_theme);
 
         if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
             opcao = (opcao + 1) % MENU_TOTAL; //o % MENU_TOTAL é pra fazer ele voltar pra primeira opção se for o máximo pra baixo
@@ -78,7 +69,7 @@ OpcoesMenu menu_executar(MenuAssets *menu){
         EndDrawing();
     }
 
-    StopMusicStream(menu->musica);
+    StopMusicStream(menu->main_theme);
 
     if (selecionou == -1) {
         selecionou = MENU_SAIR;
@@ -103,8 +94,12 @@ void end_screen(int vitoria, LevelAssets assets){
 
     int prosseguir = 0;
 
-    while (!prosseguir){
+    Music musica = vitoria ? assets.vitoria : assets.derrota;
+    musica.looping = false;
+    PlayMusicStream(musica);
 
+    while (!prosseguir){
+        UpdateMusicStream(musica);
         BeginDrawing();
         ClearBackground(BLACK);
         DrawTexturePro(assets.endscreen, frame, dest, (Vector2){0, 0}, 0, WHITE);
@@ -114,4 +109,16 @@ void end_screen(int vitoria, LevelAssets assets){
             prosseguir = 1;
         }
     }
+    StopMusicStream(musica);
+}
+
+//é utilizado pra centralizar o menu na tela e garantir que ele tenha o tamanho certo
+Camera2D camera_quadrada(void){
+    Vector2 tela = { GetScreenWidth(), GetScreenHeight() };
+    return (Camera2D){
+        .offset = {roundf(tela.x / 2), roundf(tela.y / 2)},
+        .target = {TAM_MENU / 2.0f, TAM_MENU / 2.0f},
+        .rotation = 0,
+        .zoom = fmaxf(1.0f, fminf(tela.x / TAM_MENU, tela.y / TAM_MENU))
+    };
 }
