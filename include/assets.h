@@ -8,11 +8,13 @@
 typedef struct MenuAssets
 {
     Texture2D titulo;
-    Texture2D botoes;
+    Texture2D menu_botoes;
     Texture2D background;
     Music main_theme;
     Texture2D ranking;
     Music ranking_theme;
+    Texture2D pause_botoes;
+    Music pause_theme;
 } MenuAssets;
 
 typedef struct LevelAssets{

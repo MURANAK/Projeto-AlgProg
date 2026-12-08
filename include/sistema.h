@@ -8,7 +8,7 @@
 #include "ambiente.h"
 #include <time.h>
 
-#define N_FASES 2
+#define N_FASES 5
 
 typedef struct Placar { 
     char nome[21];

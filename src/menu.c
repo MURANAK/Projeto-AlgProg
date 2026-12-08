@@ -25,6 +25,17 @@ static Rectangle retangulo_botao(int i){
     return (Rectangle){ X_BOTOES, Y_BOTOES + i * (ALT_BOTAO + ESP_BOTAO), LARG_BOTAO, ALT_BOTAO };
 }
 
+//é utilizado pra centralizar o menu na tela e garantir que ele tenha o tamanho certo
+Camera2D camera_quadrada(void){
+    Vector2 tela = { GetScreenWidth(), GetScreenHeight() };
+    return (Camera2D){
+        .offset = {roundf(tela.x / 2), roundf(tela.y / 2)},
+        .target = {TAM_MENU / 2.0f, TAM_MENU / 2.0f},
+        .rotation = 0,
+        .zoom = fmaxf(1.0f, fminf(tela.x / TAM_MENU, tela.y / TAM_MENU))
+    };
+}
+
 OpcoesMenu menu_executar(MenuAssets *menu){
     
     Camera2D camera = camera_quadrada();
@@ -62,7 +73,7 @@ OpcoesMenu menu_executar(MenuAssets *menu){
         for (int i = 0; i < MENU_TOTAL; i++){
             Rectangle r = retangulo_botao(i);
             Rectangle source = { (i == opcao) ? 0 : LARG_BOTAO , i * ALT_BOTAO, LARG_BOTAO, ALT_BOTAO};
-            DrawTextureRec(menu->botoes, source, (Vector2){r.x, r.y}, WHITE);
+            DrawTextureRec(menu->menu_botoes, source, (Vector2){r.x, r.y}, WHITE);
         }
 
         EndMode2D();
@@ -112,13 +123,51 @@ void end_screen(int vitoria, LevelAssets assets){
     StopMusicStream(musica);
 }
 
-//é utilizado pra centralizar o menu na tela e garantir que ele tenha o tamanho certo
-Camera2D camera_quadrada(void){
-    Vector2 tela = { GetScreenWidth(), GetScreenHeight() };
-    return (Camera2D){
-        .offset = {roundf(tela.x / 2), roundf(tela.y / 2)},
-        .target = {TAM_MENU / 2.0f, TAM_MENU / 2.0f},
-        .rotation = 0,
-        .zoom = fmaxf(1.0f, fminf(tela.x / TAM_MENU, tela.y / TAM_MENU))
-    };
+OpcoesPausa menu_pausa (MenuAssets *menu){
+    
+    Camera2D camera = camera_quadrada();
+
+    //flag que controla se o usuário selecionou alguma opção do menu e confirmou e qual foi a escolhida
+    int selecionou = -1;
+    int opcao = 0;
+
+    //começa a tocar a música do menu
+    PlayMusicStream(menu->pause_theme);
+
+    while(selecionou == -1 && !WindowShouldClose()) {
+
+        //para atualizar o buffer do áudio
+        UpdateMusicStream(menu->pause_theme);
+
+        if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
+            opcao = (opcao + 1) % PAUSA_TOTAL; //o % MENU_TOTAL é pra fazer ele voltar pra primeira opção se for o máximo pra baixo
+        }
+        if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
+            opcao = (opcao - 1 + PAUSA_TOTAL) % PAUSA_TOTAL; //o + MENU_TOTAL é pra fazer nunca dar um número negativo
+        }
+        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+            selecionou = opcao;
+        }
+
+        //parte que atualiza os frames e desenha as coisas na tela
+        BeginDrawing();
+        ClearBackground(BLACK);
+        BeginMode2D(camera);
+
+        for (int i = 0; i < PAUSA_TOTAL; i++){
+            Rectangle r = retangulo_botao(i);
+            Rectangle source = { (i == opcao) ? 0 : LARG_BOTAO , i * ALT_BOTAO, LARG_BOTAO, ALT_BOTAO};
+            DrawTextureRec(menu->pause_botoes, source, (Vector2){r.x, r.y}, WHITE);
+        }
+
+        EndMode2D();
+        EndDrawing();
+    }
+
+    StopMusicStream(menu->pause_theme);
+
+    if (selecionou == -1) {
+        selecionou = PAUSA_SAIR;
+    }
+    return (OpcoesMenu)selecionou;
 }

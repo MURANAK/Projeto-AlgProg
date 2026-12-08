@@ -16,9 +16,17 @@ typedef enum OpcoesMenu {
     MENU_TOTAL //não é uma opção, conta quantas opções existem, vale 3
 }  OpcoesMenu;
 
+typedef enum OpcoesPausa {
+    PAUSA_CONTINUAR,
+    PAUSA_MENU,
+    PAUSA_SAIR,
+    PAUSA_TOTAL
+} OpcoesPausa;
+
 OpcoesMenu menu_executar(MenuAssets *menu);
 void end_screen(int vitoria, LevelAssets assets);
 Camera2D camera_quadrada(void);
+OpcoesPausa menu_pausa(MenuAssets *menu);
 
 
 #endif

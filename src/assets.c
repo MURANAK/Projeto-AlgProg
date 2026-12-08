@@ -10,30 +10,36 @@ MenuAssets menu_carregar(void){
     Texture2D botoes = LoadTexture("resources/sprites/menu_buttons.png");
     Texture2D background = LoadTexture("resources/sprites/menu_background.png");
     Texture2D ranking = LoadTexture("resources/sprites/ranking.png");
+    Texture2D pause_botoes = LoadTexture("resources/pause_buttons.png");
 
     //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
     SetTextureFilter(titulo, TEXTURE_FILTER_POINT);
     SetTextureFilter(botoes, TEXTURE_FILTER_POINT);
     SetTextureFilter(background, TEXTURE_FILTER_POINT);
     SetTextureFilter(ranking, TEXTURE_FILTER_POINT);
+    SetTextureFilter(pause_botoes, TEXTURE_FILTER_POINT);
 
     Music main_theme = LoadMusicStream("resources/music/menu_theme.ogg");
     SetMusicVolume(main_theme, 1);
     Music ranking_theme = LoadMusicStream("resources/music/ranking.ogg");
     SetMusicVolume(ranking_theme, 1);
+    Music pause_theme = LoadMusicStream("resources/music/STOP.ogg");
+    SetMusicVolume(pause_theme, 1);
 
-    MenuAssets menu = {titulo, botoes, background, main_theme, ranking, ranking_theme};
+    MenuAssets menu = {titulo, botoes, background, main_theme, ranking, ranking_theme, pause_botoes, pause_theme};
     return menu;
 }
 
 //Essa função descarrega todos os arquivos de textura e áudio do menu
 void menu_descarregar(MenuAssets *menu){
     UnloadTexture(menu->titulo);
-    UnloadTexture(menu->botoes);
+    UnloadTexture(menu->menu_botoes);
     UnloadTexture(menu->background);
     UnloadMusicStream(menu->main_theme);
     UnloadTexture(menu->ranking);
     UnloadMusicStream(menu->ranking_theme);
+    UnloadTexture(menu->pause_botoes);
+    UnloadMusicStream(menu->pause_theme);
 }
 
 LevelAssets level_carregar(void){
