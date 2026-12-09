@@ -109,7 +109,7 @@ void end_screen(int vitoria, LevelAssets assets){
     musica.looping = false;
     PlayMusicStream(musica);
 
-    while (!prosseguir){
+    while (!prosseguir && !WindowShouldClose()){
         UpdateMusicStream(musica);
         BeginDrawing();
         ClearBackground(BLACK);

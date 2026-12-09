@@ -74,7 +74,7 @@ int main(){
                     fase_atual = 1;
                     placar = (Placar){0};
                         
-                    while(jogando){
+                    while(jogando && !WindowShouldClose()){
                         phase_begin(&timer, &fase_rodando, &jogo_ativo);
 
                         //!Processamento do mapa/fase
@@ -123,7 +123,7 @@ int main(){
                         Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0};
 
                         //!processamento dos frames e movimentação
-                        while(jogo_ativo){
+                        while(jogo_ativo && !WindowShouldClose()){
                             Vector2 pos;
                             if (fase_rodando) {
                                 //movimentos
