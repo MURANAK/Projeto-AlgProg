@@ -164,7 +164,7 @@ void show_placar(MenuAssets menu){
         DrawText("RANKING - aperte", 16, 16, 8, BLACK);
         DrawText("ESPACO para sair", 16, 24, 8, BLACK);
         for(int j = 0; j < i; j++){
-            DrawText(TextFormat("%d. %s %.2lf", j+1, ranking[j].nome,ranking[j].pontuacao), 6, 32 + j*12, 8, BLACK);
+            DrawText(TextFormat("%d. %s %.2lf", j+1, ranking[j].nome,ranking[j].pontuacao), 6, 38 + j*12, 8, BLACK);
         }
         EndMode2D();
         EndDrawing();

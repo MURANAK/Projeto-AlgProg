@@ -74,8 +74,11 @@ void timer_func(Cronometro *timer){
 
 void pause(int *estado_jogo, Cronometro *timer){
 	if(IsKeyPressed(KEY_TAB)){
-		timer->tempo_acumulado += GetTime() - timer->tempo_inicial;
-		timer->rodando = 0;
-		*estado_jogo = 0;
+		*estado_jogo = !(*estado_jogo);
+		timer->rodando = !(timer->rodando);
+		if(*estado_jogo == 0)
+			timer->tempo_acumulado += (timer->tempo_atual - timer->tempo_acumulado);
+		if(*estado_jogo == 1)
+			timer->tempo_inicial = GetTime();
 	}
 }

@@ -143,11 +143,9 @@ OpcoesPausa menu_pausa (MenuAssets *menu){
 
         if (IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) {
             opcao = (opcao + 1) % PAUSA_TOTAL; //o % MENU_TOTAL é pra fazer ele voltar pra primeira opção se for o máximo pra baixo
-        }
-        if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
+        } if (IsKeyPressed(KEY_UP) || IsKeyPressed(KEY_W)) {
             opcao = (opcao - 1 + PAUSA_TOTAL) % PAUSA_TOTAL; //o + MENU_TOTAL é pra fazer nunca dar um número negativo
-        }
-        if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
+        } if (IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) {
             selecionou = opcao;
         }
 
