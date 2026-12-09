@@ -158,6 +158,27 @@ int main(){
                                 timer_func(&timer);
                             }
                             if (jogo_ativo) pause(&fase_rodando, &timer);
+
+                            if (jogo_ativo && !fase_rodando){ //desenho para o menu de pause
+                                PauseMusicStream(assets.musica);
+                                switch (menu_pausa(&menu)){
+                                case PAUSA_CONTINUAR:
+                                    fase_rodando = 1;
+                                    ResumeMusicStream(assets.musica);
+                                    break;
+                                case PAUSA_MENU:
+                                    StopMusicStream(assets.musica);
+                                    jogo_ativo = 0;
+                                    jogando = 0;
+                                    break;
+                                case PAUSA_SAIR:
+                                    StopMusicStream(assets.musica);
+                                    jogo_ativo = 0;
+                                    jogando = 0;
+                                    sair = 1;
+                                    break;
+                                }
+                            }
                             BeginDrawing();
                             if(fase_rodando){
                                 BeginMode2D(camera);
@@ -180,9 +201,6 @@ int main(){
                                 const char *fase = TextFormat("Fase %d", fase_atual);
                                 x = margem;
                                 DrawText(fase, x, margem, tamanhoFonte, WHITE);
-                            }
-                            else if (jogo_ativo){ //desenho para o menu de pause
-                                ClearBackground(RAYWHITE);
                             }
                             EndDrawing();
                         }

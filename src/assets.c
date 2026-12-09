@@ -10,7 +10,7 @@ MenuAssets menu_carregar(void){
     Texture2D botoes = LoadTexture("resources/sprites/menu_buttons.png");
     Texture2D background = LoadTexture("resources/sprites/menu_background.png");
     Texture2D ranking = LoadTexture("resources/sprites/ranking.png");
-    Texture2D pause_botoes = LoadTexture("resources/pause_buttons.png");
+    Texture2D pause_botoes = LoadTexture("resources/sprites/pause_buttons.png");
 
     //filtro que garante que elas não vão ser borradas/smoothed quando houver upscaling
     SetTextureFilter(titulo, TEXTURE_FILTER_POINT);

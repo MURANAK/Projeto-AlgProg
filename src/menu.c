@@ -127,6 +127,8 @@ OpcoesPausa menu_pausa (MenuAssets *menu){
     
     Camera2D camera = camera_quadrada();
 
+    int botoes_y = PAUSA_TOTAL * ALT_BOTAO + (PAUSA_TOTAL - 1) * ESP_BOTAO;
+
     //flag que controla se o usuário selecionou alguma opção do menu e confirmou e qual foi a escolhida
     int selecionou = -1;
     int opcao = 0;
@@ -155,7 +157,7 @@ OpcoesPausa menu_pausa (MenuAssets *menu){
         BeginMode2D(camera);
 
         for (int i = 0; i < PAUSA_TOTAL; i++){
-            Rectangle r = retangulo_botao(i);
+            Rectangle r = {(TAM_MENU - LARG_BOTAO) / 2, (TAM_MENU - botoes_y) / 2 + i * (ALT_BOTAO + ESP_BOTAO), LARG_BOTAO, ALT_BOTAO};
             Rectangle source = { (i == opcao) ? 0 : LARG_BOTAO , i * ALT_BOTAO, LARG_BOTAO, ALT_BOTAO};
             DrawTextureRec(menu->pause_botoes, source, (Vector2){r.x, r.y}, WHITE);
         }
@@ -169,5 +171,5 @@ OpcoesPausa menu_pausa (MenuAssets *menu){
     if (selecionou == -1) {
         selecionou = PAUSA_SAIR;
     }
-    return (OpcoesMenu)selecionou;
+    return (OpcoesPausa)selecionou;
 }
