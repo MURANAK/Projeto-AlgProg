@@ -14,7 +14,7 @@ H...................Z.ZH..D..D....D
 H.....D....D....D...Z.ZS........Z.H
 S..ZZ.E.ZZ.E.ZZ....DZ.ZZ.E.E.E.EZ.H
 ZZZZZZZZZZZZZZZZZZZHZ.ZZZZZZZZZZZZH
-...................HZ.Z..........PH
+...................HZ.Z...........H
 .....E......E......HZ.Z...........H
 D..ZZZZZ..ZZZZZ....SZ.ZD..E..E..E.S
 HZZZZZZZZZZZZZZZZZZZZ.ZHZZZZZZZZZZZ
@@ -31,5 +31,5 @@ H.Z...Z......Z......Z.ZH...........
 S..EZ...ZE.Z...ZEZ.DZ.ZS.E.E.E.E.D.
 ZZZZZZZZZZZZZZZZZZZHZ.ZZZZZZZZZZZHZ
 ...................H.............H.
-...................S.............S.
+..P................S.............S.
 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
