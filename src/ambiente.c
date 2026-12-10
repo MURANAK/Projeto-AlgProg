@@ -31,11 +31,11 @@ int ha_encosto_inferior(Rectangle obj1, Rectangle obj2){
     int encosto = 0;
 
     if((obj1.y+obj1.height) == obj2.y){ //garante que o obj1 está em cima do obj2 e encostando
-        if((obj1.x+obj1.width)<=(obj2.x+obj2.width)){
+        if((obj1.x+obj1.width)<=(obj2.x+obj2.width)){ //ve se está encostando se a posição x do obj1 está dentro do intervalo da superfice do obj2
             if(obj1.x <= (obj2.x+obj2.width) && (obj1.x+obj1.width)>=obj2.x)
                 encosto = 1;
         }
-        else{
+        else{ //caso seja o contrário
             if(obj2.x <= (obj1.x+obj1.width) && (obj2.x+obj2.width)>=obj1.x)
                 encosto = 1;
         }
