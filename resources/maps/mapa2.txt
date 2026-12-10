@@ -3,7 +3,7 @@
 ZHZZZZZZZZZZZZZZZZZZ
 .H.........D.......D
 .H.....ZZZZH.....ZZH
-.S...E....ZS..E...ZH
+.S...E.....S..E....H
 ZZZZZZZZZZZZZZZZZZZH
 .................Z.H
 .................Z.H

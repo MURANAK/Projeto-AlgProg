@@ -5,7 +5,7 @@ ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZH
 ...................D.........H
 ...................H.D.......H
 .......D......D.D..S...ZZZZ..H
-D..ZZE.E.EZZ.E.E.E.E.E.ZZZZ..S
+D..ZZE.E.EZZ.E.E.E.E.E.......S
 HZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
 H.............................
 H.............................

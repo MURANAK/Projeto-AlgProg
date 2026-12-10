@@ -1,5 +1,5 @@
 ...............
-..F....E.....D.
+..F.P..E.....D.
 ZZZZZZZZZZZZZHZ
 .............H.
 .............H.
@@ -11,5 +11,5 @@ ZHZZZZZZZZZZZZZ
 ZZZZZZZZZZZZZHZ
 .............H.
 .............H.
-..P......E...S.
+.........E...S.
 ZZZZZZZZZZZZZZZ
