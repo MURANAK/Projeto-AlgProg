@@ -16,7 +16,6 @@
 #define LARGURA 300
 #define ALTURA 900
 
-
 int main(){
     //inicializações gráficas
     InitWindow(LARGURA, ALTURA, "JOGO");
@@ -34,36 +33,28 @@ int main(){
     //carrega os assets dos menus
     MenuAssets menu = menu_carregar();
     
-    //variáveis do placar, da troca de fase e para o loop do jogo
+    //variáveis do placar, do timer, da troca de fase e para o loop do jogo
     Placar placar = {0};
     Cronometro timer = {0};
     int fase_rodando = 0;
     int jogando, fase_atual, jogo_ativo;
     int sair = 0;
 
+    //!Loop do jogo
+    //?Como funciona
+    /*
+    O loop while mais externo é o loop principal do jogo, mas dentro dele existem vários subloops
+    A primeira coisa que acontece é o switch case do menu, que tem seu próprio loop interno.
+    Quando o player seleciona uma opção entra em um dos casos do switch case. 
+    
+    O MENU_NOVO_JOGO contém o loop interno do processamento de mapa/fase e dentro desse loop tem 
+    o loop da atualização de frames. Toda a movimentação e lógica do jogador, dos inimigos,
+    do menu de pausa, de vítoria e de derrota, fica tudo dentro desse case.
 
-    //loop do jogo
-    //!O que mudou:
-    /*
-    Toda aparte de ler o arquivo de texto do mapa agora tá dentro desse loop while, que engloba o
-    antigo loop while. O loop while de dentro tá igual como tava antes e esse de fora é só uma
-    cópia de toda essa parte do mapa pra dentro de um while
-    */
-    //?Porque isso?
-    /*
-    Antes a gente só fazia a leitura e gerava uma mapa uma vez, agora ele atualiza toda vez que o loop
-    interno da movimentação e atualização de frames termina. Aí ele consegue atualizar o level
-    cada vez que o player chega na porta e também consegue resetar o level quando morre pros inimigos
-    */
+    O MENU_RANKING é o que te leva pro loop de desenhar o menu do ranking, esse menu também é
+    acessado ao final de cada jogatina, após a tela de fim de jogo.
 
-    //!O que mudou 2:
-    /*
-    Agora tem um switch case que engloba tudo que tinha antes, então agora são 3 loops, um dentro do outro.
-    Isso é pro menu inicial funcionar como um bagulho mais abrangente que o das fases e ficar mais fácil de
-    voltar pro menu sem maiores dificuldades.
-    Ele usa os valores das constantes que estão no enum lá no menu.h pra diferenciar qual foi a opção
-    que foi selecionada e assim definir oq tem q ser feito.
-    Por enquanto o do ranking não tem nada.
+    O MENU_SAIR atualiza a flag de saida e encerra o loop do jogo.
     */
     while(!WindowShouldClose() && !sair){
         //Menu inicial, para escolher entre as opções de novo jogo, ranking e sair
@@ -124,7 +115,7 @@ int main(){
                     //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
                     Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0, 0, 0};
 
-                    //!processamento dos frames e movimentação
+                    //!Processamento dos frames e movimentação
                     //Loop interno do jogo (após ja ser iniciado)
                     while(jogo_ativo && !WindowShouldClose()){
                         Vector2 pos;
@@ -242,8 +233,6 @@ int main(){
     //Fim do programa
     menu_descarregar(&menu);
     level_descarregar(&assets);
-
-    
     CloseAudioDevice();
     CloseWindow();
     return 0;

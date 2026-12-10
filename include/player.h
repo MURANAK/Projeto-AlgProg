@@ -38,7 +38,7 @@ void player_climb(Player *player, Escada *escadas);
 //
 void perder_vida(Player *player, Inimigo *inimigos);
 
-//
+//verifica o estado do jogador (andando, parado, na escada) e atualiza os frames da animação de acordo
 void atualizar_animacao(Player *player, float dt);
 
 
