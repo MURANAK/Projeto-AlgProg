@@ -120,7 +120,7 @@ int main(){
 
                     //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
                     //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
-                    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0};
+                    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0, 0, 0};
 
                     //!processamento dos frames e movimentação
                     while(jogo_ativo && !WindowShouldClose()){
@@ -147,7 +147,7 @@ int main(){
                             //Fazendo checagens
                             colisao_plataformas(&player, plataformas);
                             perder_vida(&player, inimigos);
-                            game_over(&player, &placar, &timer, &fase_rodando, &jogando, &jogo_ativo);
+                            game_over(&player, &timer, &fase_rodando, &jogando, &jogo_ativo);
                             phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando, &jogando, &jogo_ativo);
 
                             //Atualização da frame
