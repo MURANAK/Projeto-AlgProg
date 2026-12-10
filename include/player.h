@@ -4,6 +4,8 @@
 
 #include "raylib.h"
 
+//!Structs
+//guarda as informações relacionadas ao jogador
 typedef struct Player{
     Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
     int vida; //para monitorar a vida do jogador, só tem 1 vida
@@ -19,11 +21,25 @@ typedef struct Player{
 typedef struct Plataforma Plataforma;
 typedef struct Escada Escada;
 typedef struct Inimigo Inimigo;
+
+//!Funções
+//função principal da movimentação do jogador, a "main" da movimentação
 void player_move(Vector2 tela, Player *player, float dt, Plataforma *plataformas, Escada *escadas);
+
+//cuida da movimentação horizontal
 void player_move_hor(Player *player, float dt);
+
+//cuida do pulo
 void player_jump(Player *player, float dt, Plataforma *plataformas);
+
+//
 void player_climb(Player *player, Escada *escadas);
+
+//
 void perder_vida(Player *player, Inimigo *inimigos);
+
+//
 void atualizar_animacao(Player *player, float dt);
+
 
 #endif

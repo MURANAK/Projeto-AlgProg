@@ -10,13 +10,15 @@
 
 #define N_FASES 5
 
+//!Structs
+//
 typedef struct Placar { 
     char nome[21]; //nome do jogador
     double pontuacao; //pontuação, inicialmente só registra o número de fases completas, depois é usado para registrar a pontuação final calculada em rank_player()
     double tempo; //o tempo total, que depois será tranformado em média
 } Placar;
 
-
+//
 typedef struct Cronometro{
     double tempo_acumulado; //tempo total acumulado, serve para registrar o tempo que passou sem considerar tempo pausado
     double tempo_atual; //o tempo que está passando
@@ -25,11 +27,24 @@ typedef struct Cronometro{
     int rodando; //ve se o timer já foi iniciado
 }Cronometro;
 
+//!Funções
+//
 void ficar_na_tela(Player *player, Vector2 tela);
+
+//
 void phase_begin(Cronometro *timer, int *fase_rodando, int *ativo);
+
+//
 void game_over(Player *player, Cronometro *timer, int *fase_rodando, int *jogando, int *ativo);
+
+//
 void phase_end(Player *player, Porta portas[], Placar *placar, int *fase_atual, Cronometro *timer, int *fase_rodando, int *jogando, int *ativo);
+
+//
 void timer_func(Cronometro *timer);
+
+//
 void pause(int *estado_jogo, Cronometro *timer);
+
 
 #endif
