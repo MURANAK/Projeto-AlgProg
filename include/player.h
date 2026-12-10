@@ -32,10 +32,10 @@ void player_move_hor(Player *player, float dt);
 //cuida do pulo
 void player_jump(Player *player, float dt, Plataforma *plataformas);
 
-//
+//detecta se o jogador está em uma escada e muda suas permissões de movimento de acordo
 void player_climb(Player *player, Escada *escadas);
 
-//
+//tira vida do jogador ao entrar em contato com um inimigo
 void perder_vida(Player *player, Inimigo *inimigos);
 
 //
