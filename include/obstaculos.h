@@ -1,15 +1,13 @@
-//Para structs e funções relacionadas à coisas que podem machucar o jogador(inimigos, projéteis, etc)
+//Para structs e funções relacionadas à coisas que podem machucar o jogador(inimigos)
 #ifndef OBSTACULOS_H
 #define OBSTACULOS_H
 
 #include "raylib.h"
 #include "ambiente.h"
 
-//TODO: movimento dos inimigos, fazer que eles matem o player
-
 typedef struct Inimigo{
-    Rectangle hitbox;
-    Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
+    Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
+    Color cor; //Utilizado no começo antes das texturas
     int direcao; //para qual direção o inimigo deve andar (1 para direita e -1 para esquerda)
     int virar; //virar é uma flag pra mudar de direção
 }Inimigo;

@@ -11,17 +11,17 @@
 #define N_FASES 5
 
 typedef struct Placar { 
-    char nome[21];
-    double pontuacao; 
+    char nome[21]; //nome do jogador
+    double pontuacao; //pontuação, inicialmente só registra o número de fases completas, depois é usado para registrar a pontuação final calculada em rank_player()
     double tempo; //o tempo total, que depois será tranformado em média
 } Placar;
 
-//ja está mais ou menos estruturado para ser possível pausar e retomar
+
 typedef struct Cronometro{
-    double tempo_acumulado;
-    double tempo_atual;
-    double tempo_inicial;
-    int minutos, segundos, centesimos;
+    double tempo_acumulado; //tempo total acumulado, serve para registrar o tempo que passou sem considerar tempo pausado
+    double tempo_atual; //o tempo que está passando
+    double tempo_inicial; //o tempo do começo da fase ou logo após despausar o jogo
+    int minutos, segundos, centesimos; //separação do tempo para poder mostrar na tela depois
     int rodando; //ve se o timer já foi iniciado
 }Cronometro;
 

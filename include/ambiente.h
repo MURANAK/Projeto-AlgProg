@@ -6,26 +6,24 @@
 #include "raylib.h"
 #include "player.h"
 
-//TODO: porta de fim funcionar
-
 #define DUR 0.10 //duração de cada frame da animação
 
 
-typedef struct Plataforma{ //! eu tambem vou usar esse struct para pintar o fundo
-    Rectangle hitbox;
-    Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
+typedef struct Plataforma{ 
+    Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
+    Color cor; //Utilizado no começo antes das texturas
 }Plataforma;
 
 typedef struct Escada{
-    Rectangle hitbox;
+    Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
     int direcao; //! 0 será nada (o H), 1 será subida, 2 será descida
-    Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
+    Color cor;//Utilizado no começo antes das texturas
 }Escada;
 
 typedef struct Porta{
-    Rectangle hitbox;
+    Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
     int inicio; //! 1 significa que eh a porta de inicio e 0 significa que eh a porta pra passar pro fim
-    Color cor; //?essa parte pode ser substituida por uma string que contem o caminho do arquivo do sprite
+    Color cor; //Utilizado no começo antes das texturas
 }Porta;
 
 
