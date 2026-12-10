@@ -75,8 +75,7 @@ Nessa geração de mapa, os objetos são todos tratados como vetores unidimensio
 máxima o mapa inteiro. Dessa forma eu tenho eles preenchidos de maneira linear e sequencial, o que pode tornar
 mais fácil de percorrer todos para checar colisões, por exemplo.
 
-Nessa geração as plataformas são geradas como retângulos únicos de tamanhos variados, a príncipio é pra
-isso me ajudar na hora das colisões
+Nessa geração as plataformas são geradas como retângulos únicos de tamanhos variados.
 */
 
 void gerar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[]){
@@ -220,11 +219,6 @@ void desenhar_fundo(int lin, int col, LevelAssets assets) {
 /*
 Essa função assume que nenhum objeto terá tamanho 0, mas como os vetores são preenchidos com apenas zeros
 na inicialização, é possível determinar até onde foi preenchido baseado nessa condição
-*/
-//?Você acha que é melhor transformar as quantidades preenchidas em ponteiros, pra dar pra usar em outras funções?
-/*
-?Por enquanto essa função desenha apenas retângulos com o mesmo tamanho das "células"
-?Eu vou deixar pra você decidir como vai realmente desenhar os sprites na tela
 */
 
 void desenhar_mapa(int lin, int col, char map[][col], Plataforma plats[], Porta portas[], Escada escadas[], Inimigo inimigos[], LevelAssets assets){

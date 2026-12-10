@@ -4,12 +4,9 @@
 
 #include "raylib.h"
 
-
-//TODO: fazer que ele morra
-
 typedef struct Player{
-    Rectangle hitbox;
-    int vida;
+    Rectangle hitbox; //localização do objeto, assim como onde colisões são detectadas
+    int vida; //para monitorar a vida do jogador, só tem 1 vida
     int mov_hor, subida, descida; //flags para ver qual tipo de movimento o jogador pode realizar, 1 é verdadeiro, 0 é falso
     int direcao; //flag pra controlar a direção que o player tá olhando, 1 é direita e -1 é esquerda
     int is_on_ground; //se o jogador está no chão, 1 é verdadeiro, 0 é falso

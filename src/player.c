@@ -109,6 +109,7 @@ void player_climb(Player *player, Escada *escadas){
 
 }
 
+//Faz o jogador morrer quando sua posição é a mesma de um inimigo
 void perder_vida(Player *player, Inimigo *inimigos){
     for(int i=0; inimigos[i].hitbox.height != 0 && inimigos[i].hitbox.width != 0; i++){
         if(ha_sobreposicao(player->hitbox, inimigos[i].hitbox))

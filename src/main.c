@@ -16,25 +16,25 @@
 #define LARGURA 300
 #define ALTURA 900
 
-//TODO: placar, menu de pause, menu final com os scores
 
 int main(){
     //inicializações gráficas
     InitWindow(LARGURA, ALTURA, "JOGO");
     SetTargetFPS(60);
-    ToggleFullscreen(); //tela cheia pq sim
+    ToggleFullscreen(); //tela cheia
     InitAudioDevice(); //prepara o jogo pra tocar músicas
    
     //carrega todos os assets do jogo e salva na struct assets
     LevelAssets assets = level_carregar();
 
     //importante para as funções de gerar e desenhar mapa, guarda a largura e altura da tela
-    //?deixei assim em vez de usar os defines, pra no futuro ser possivel sair e entrar da tela cheia
+    //Já que usamos tela cheia, cada tela pode ter um tamanho diferente
     Vector2 ScreenSize = {GetScreenWidth(), GetScreenHeight()};
 
+    //carrega os assets dos menus
     MenuAssets menu = menu_carregar();
     
-    //variáveis do placar e da troca de fase
+    //variáveis do placar, da troca de fase e para o loop do jogo
     Placar placar = {0};
     Cronometro timer = {0};
     int fase_rodando = 0;
@@ -66,6 +66,7 @@ int main(){
     Por enquanto o do ranking não tem nada.
     */
     while(!WindowShouldClose() && !sair){
+        //Menu inicial, para escolher entre as opções de novo jogo, ranking e sair
         switch (menu_executar(&menu)) {
             case MENU_NOVO_JOGO:
                 //começa a tocar a música tema do jogo
@@ -73,8 +74,10 @@ int main(){
                 jogando = 1;
                 fase_atual = 1;
                 placar = (Placar){0};
-                    
+                
+                //Loop principal do jogo
                 while(jogando && !WindowShouldClose()){
+                    //Para o começo de cada fase
                     phase_begin(&timer, &fase_rodando, &jogo_ativo);
 
                     //!Processamento do mapa/fase
@@ -113,19 +116,19 @@ int main(){
                     Inimigo *inimigos = calloc(lin*col + 1, sizeof *inimigos);
                     Porta portas[2] = {0};
 
-                    preencher_mapa(texto, lin, col, Mapa);
+                    preencher_mapa(texto, lin, col, Mapa); //gerando o mapa a partir da matriz
                     UnloadFileText(texto);   //terminou de usar o texto, pode liberar a memória de novo
 
                     gerar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos);
 
                     //declaracao do jogador com base na posição da porta de inicio, decidida na geração do mapa
-                    //já que esse jogo é só de computador, então a tela sempre será mais larga que alta, então da para deixar o jogador na vertical
-                    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0};
+                    Player player = {{portas[0].hitbox.x, portas[0].hitbox.y, TAM_CELULA * 0.7, TAM_CELULA * 0.8}, 1, 1, 0, 0, 1, 1, 0, 0.0, 0, 0};
 
                     //!processamento dos frames e movimentação
+                    //Loop interno do jogo (após ja ser iniciado)
                     while(jogo_ativo && !WindowShouldClose()){
                         Vector2 pos;
-                        if (fase_rodando) {
+                        if (fase_rodando) { //fase_rodando é para identificar que a fase não está pausada
                             //movimentos
                             /*
                             Com o delta time(dt) eu consigo definir a velocidade de acordo com quanto tempo demora para carregar
@@ -147,7 +150,7 @@ int main(){
                             //Fazendo checagens
                             colisao_plataformas(&player, plataformas);
                             perder_vida(&player, inimigos);
-                            game_over(&player, &placar, &timer, &fase_rodando, &jogando, &jogo_ativo);
+                            game_over(&player, &timer, &fase_rodando, &jogando, &jogo_ativo);
                             phase_end(&player, portas, &placar, &fase_atual, &timer, &fase_rodando, &jogando, &jogo_ativo);
 
                             //Atualização da frame
@@ -155,9 +158,10 @@ int main(){
                             pos.x = roundf(player.hitbox.x + player.hitbox.width / 2 - TAM_CELULA / 2.0);
                             pos.y = roundf(player.hitbox.y + player.hitbox.height - TAM_CELULA);
                             
+                            //Atualização do timer
                             timer_func(&timer);
                         }
-                        if (jogo_ativo) pause(&fase_rodando, &timer);
+                        if (jogo_ativo) pause(&fase_rodando, &timer); //verificação para ver se o jogo está pausado
 
                         if (jogo_ativo && !fase_rodando){ //desenho para o menu de pause
                             PauseMusicStream(assets.musica);
@@ -182,7 +186,8 @@ int main(){
                             }
                         }
                         BeginDrawing();
-                        if(fase_rodando){
+                        if(fase_rodando){ //desenho da frame do jogo quando não está pausado
+                            //Para desenhar o ambiente, o jogador e os inimigos
                             BeginMode2D(camera);
                             desenhar_fundo(lin, col, assets);
                             desenhar_mapa(lin, col, Mapa, plataformas, portas, escadas, inimigos, assets);
@@ -207,6 +212,7 @@ int main(){
                         EndDrawing();
                     }
 
+                    //Limpando as texturas da fase atual
                     free(Mapa); free(plataformas); free(escadas); free(inimigos);
 
                     //testa as duas condições de fim de jogo e define qual vai ser a tela final baseado nisso
@@ -216,6 +222,7 @@ int main(){
                         rank_player(placar, menu);
                     }
 
+                    //Fechando o jogo
                     if (WindowShouldClose() || !FileExists(TextFormat("resources/maps/mapa%d.txt", fase_atual))) {
                         jogando = 0;
                     }
@@ -223,19 +230,20 @@ int main(){
                 break;
 
             case MENU_RANKING:
-                show_placar(menu);
+                show_placar(menu); //mostra o placar
                 break;
 
             case MENU_SAIR:
-                sair = 1;
+                sair = 1; //sai do jogo
                 break;
         }
     }
 
+    //Fim do programa
     menu_descarregar(&menu);
     level_descarregar(&assets);
 
-    //Fim do programa
+    
     CloseAudioDevice();
     CloseWindow();
     return 0;

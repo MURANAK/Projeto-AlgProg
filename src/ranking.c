@@ -12,12 +12,12 @@
 #define NOME 20 //quantidade max de caracteres no nome
 
 //!Estou declarando o arquivo como variavel global, já que todas as funções irão acessa-la
+//Cada função é responsável por abrir e fechar o arquivo
 //Adicionando o static na frente como boa prática para mostrar que é privada a esse modulo
 static FILE *arquivo;
 
 void rank_player(Placar placar,MenuAssets menu){
     //calcula a pontuação com base na media dos tempos das fases concluidas e na quantidade de fases concluidas (as quais ja estão salvas no campo)
-    //multiplicando por 1000 para dar um numero mais substancial
     if(placar.pontuacao>0){
         double media = placar.tempo/placar.pontuacao;
         placar.pontuacao = ((double)pow((int)placar.pontuacao, (int)placar.pontuacao))/media; //aumenta de forma exponencial, para recompensar quem passa por mais níveis
@@ -26,28 +26,29 @@ void rank_player(Placar placar,MenuAssets menu){
     int nro = 0; //quantidade de resgitros no placar
     Placar rank[TAM+1] = {0}; //os registros do placar
 
+    //Se o jogador se classificou
     if(read_placar(placar, &nro, rank) == 1){
-        int confirmado = 0;
-        int nome_atual = 0;
+        int confirmado = 0; //flag para ver se confirmou
+        int nome_atual = 0; //para ir registrando o tamanho do nome sendo inserido
         //Até o jogador apertar ENTER ou o nome atingir o limite de 20 caracteres, ele registra o nome
         while(!confirmado && nome_atual<=NOME && !WindowShouldClose()){
-            int car = GetCharPressed();        // pega o primeiro caractere do frame
+            int car = GetCharPressed();// pega o primeiro caractere do frame
 
-            while(car > 0){                    // esvazia a fila
-                if(car >= 32 && car <= 125 && nome_atual < NOME){
+            while(car > 0){// esvazia a fila
+                if(car >= 32 && car <= 125 && nome_atual < NOME){ //registra números, letras e caraceres especiais
                     placar.nome[nome_atual] = (char)car;
                     nome_atual++;
                     placar.nome[nome_atual] = '\0';
                 }
-                car = GetCharPressed();        // pega o próximo
+                car = GetCharPressed();// pega o próximo
             }
 
-            if(IsKeyPressed(KEY_BACKSPACE) && nome_atual>0){
+            if(IsKeyPressed(KEY_BACKSPACE) && nome_atual>0){ //para poder apagar uma letra
                 nome_atual--;
                 placar.nome[nome_atual] = '\0';
             }
 
-            if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && nome_atual > 0)
+            if ((IsKeyPressed(KEY_ENTER) || IsKeyPressed(KEY_KP_ENTER)) && nome_atual > 0) //para confirmar e passar para a próxima tela
                 confirmado = 1;
 
             BeginDrawing();
@@ -62,7 +63,7 @@ void rank_player(Placar placar,MenuAssets menu){
             EndDrawing();
         }
        
-        strcpy(rank[nro].nome, placar.nome);
+        strcpy(rank[nro].nome, placar.nome); //coloca o nome registrado na estrutura de placar do jogador atual
 
         //adiciona ele o ranking
         add_player(nro, rank);
@@ -70,7 +71,7 @@ void rank_player(Placar placar,MenuAssets menu){
         //mostra o placar atual
         show_placar(menu);
     }
-    else{
+    else{ //se o jogador não se classificou
         //só mostra o ranking atual
         show_placar(menu);
     }
@@ -98,7 +99,7 @@ int read_placar(Placar placar, int *nro, Placar *rank){
 
     fclose(arquivo);
 
-    if(*nro<TAM)
+    if(*nro<TAM) //caso haja menos que 10 registro, o jogador também se classifica
         rankeou = 1;
 
     //Se o jogador classificou, ele é adicionado no final no vetor, pra depois ser organizado
@@ -127,7 +128,7 @@ void add_player(int nro, Placar *rank){
         fim--;
     }while(trocou == 1);
 
-    //Reescreve o arquivo
+    //Reescreve o arquivo, ignorando a última posição do vetor caso haja 10 registros
     int total = nro + 1;
     if(total>TAM) total = TAM;
     arquivo = fopen(RANKING, "wb");
@@ -139,11 +140,13 @@ void add_player(int nro, Placar *rank){
     fclose(arquivo);
 }
 
+//mostra o placar
 void show_placar(MenuAssets menu){
     Placar ranking[TAM] = {0};
     int i = 0;
     arquivo = fopen(RANKING, "rb");
 
+    //le o arquivo e registra em uma matriz temporaria
     if(arquivo){
         while(i < TAM && fread(&ranking[i], sizeof(Placar), 1, arquivo) == 1){
             i++;
@@ -152,8 +155,10 @@ void show_placar(MenuAssets menu){
         fclose(arquivo);
     }
 
+    //musica
     PlayMusicStream(menu.ranking_theme);
 
+    //desenha o ranking, só sai quando o jogador apertar espaço
     int exit = 0;
     while(!exit && !WindowShouldClose()){
         UpdateMusicStream(menu.ranking_theme);
